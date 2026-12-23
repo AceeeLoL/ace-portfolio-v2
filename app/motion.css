@@ -1,0 +1,165 @@
+/* Keep time-based motion independent from the scroll timelines. */
+:root{--idle:paused}
+html:not([data-paused]):not([data-menu-open]):not([data-background]):not([data-scrolling]):not(.printing) [data-visible]{--idle:running}
+.motion-control{display:grid;place-items:center;min-width:36px;min-height:42px;margin-right:1.2vw}
+@media(prefers-reduced-motion:reduce){.motion-control{display:none}}
+@media(max-width:420px){
+ header nav{margin-right:0}
+ .motion-control svg{width:13px}
+}
+@media(max-width:340px){header nav{gap:7px}.motion-control{min-width:28px}}
+.hero .orbit:after,.network .signal{animation-play-state:var(--idle)}
+.sky:before{content:'';position:absolute;inset:-3%;background:url(/stars.svg) center/cover;transform:rotate(180deg);opacity:.2;animation:starlight 19s ease-in-out infinite alternate var(--idle)}
+.meteor{position:absolute;top:12%;left:49%;height:1px;width:clamp(45px,7vw,110px);background:linear-gradient(90deg,currentColor,transparent);opacity:0;animation:meteor 26s linear 6s infinite var(--idle)}
+.orbit span:before{animation:solar 28s linear infinite var(--idle)}
+@keyframes starlight{from{translate:-1% 0;opacity:.08}to{translate:1% -1%;opacity:.48}}
+@keyframes meteor{0%{transform:rotate(-26deg) translateX(0);opacity:0}1%{opacity:.75}4%{transform:rotate(-26deg) translateX(-24vw);opacity:0}}
+@keyframes solar{to{background-position:0 24px,240px 0}}
+
+/* Each new layer animates inside the assembled component. */
+.command{animation:typing 7s steps(4,end) infinite var(--idle)}
+.command.reply{animation-delay:-5.4s}
+.caret{animation:blink 1.55s ease-in-out infinite var(--idle)}
+@keyframes typing{0%,10%{clip-path:inset(0 100% 0 0)}24%,88%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes blink{50%{opacity:.22}}
+.revolve{animation:turn 42s linear infinite var(--idle)}
+.frequency{transform-origin:320px 468px;animation:levels 2.9s ease-in-out infinite alternate var(--idle)}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes levels{0%{transform:scaleY(.88)}45%{transform:scaleY(1.06)}100%{transform:scaleY(.77)}}
+
+.exposure .negative:before{transition:opacity .25s}
+.exposure .lake:before{opacity:clamp(0,calc(2 - 2 * var(--mix,.5)),1)}
+.exposure .planet:before{opacity:clamp(0,calc(2 * var(--mix,.5)),1);animation:orbitFloat 12s ease-in-out infinite alternate var(--idle)}
+.exposure:has(input:is(:hover,:focus)) .planet:before{animation-play-state:paused}
+.exposure .balance i{translate:0}
+.exposure .balance i:after{translate:var(--shift,0%);transition:translate .2s}
+.exposure input{position:absolute;inset:5% 8% 3%;width:84%;height:92%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.exposure:has(input:focus-visible) .alignment{outline:2px solid var(--sun);outline-offset:7px}
+@keyframes orbitFloat{from{transform:translateY(.6%)}to{transform:translateY(-1.4%)}}
+
+/* Provide the same response to focus and hover. */
+header nav :is(a,button),.actions button,.project-copy a{position:relative}
+header nav :is(a,button):after,.actions button:after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .24s}
+header nav :is(a,button):is(:hover,:focus-visible):after,.actions button:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.actions b,.project-copy a span,.brand svg{display:inline-block;transition:transform .32s cubic-bezier(.2,.7,.3,1)}
+.actions button:is(:hover,:focus-visible) b,.project-copy a:is(:hover,:focus-visible) span{transform:translate(3px,-3px)}
+.actions a:is(:hover,:focus-visible) b{transform:translateY(3px)}
+.brand:hover svg{transform:rotate(45deg)}
+.actions a{transition:background-color .24s,translate .25s}
+.actions a:is(:hover,:focus-visible){translate:0 -2px}
+.project-title h3{transition:letter-spacing .45s}
+@media(prefers-reduced-motion:no-preference) and (min-width:761px){.project-title h3:hover{letter-spacing:-.062em}}
+@media(prefers-reduced-motion:reduce){.actions a:hover{translate:none}}
+
+
+
+/* Optical guides inside the locked frame. */
+.ident .coordinates{display:none;color:var(--sun);white-space:pre}
+.ident[data-tracking] .coordinates{display:block}
+.ident[data-tracking] .guides{position:absolute;inset:0;overflow:hidden;opacity:.72}
+.guides:before,.guides:after{content:'';position:absolute;background:var(--ink);box-shadow:0 0 1px var(--bg)}
+.guides:before{inset:0 auto 0 0;width:1px;transform:translateX(var(--ax))}
+.guides:after{inset:0 0 auto;height:1px;transform:translateY(var(--ay))}
+.solar-toggle,.solar-id{position:absolute;inset:0;padding:0}
+.solar-toggle{width:100%;height:100%;border-radius:50%}
+.about-sun:after,.about-sun:before,.satellite{pointer-events:none}
+.solar-toggle:is(:hover,:focus-visible,:active)~.solar-id{opacity:1;scale:1;--sweep:inspect;--show:resolveLabel}
+.solar-id .readout{top:auto;bottom:6px;left:6px}
+.satellite{position:absolute;inset:-12%;border-radius:50%}
+.satellite:before{content:'';position:absolute;top:50%;left:100%;width:10px;aspect-ratio:1;translate:-50% -50%;background:var(--sun);border-radius:50%;outline:3px solid var(--bg)}
+main:is([data-transfer],[data-imprint]) .about-sun{pointer-events:none}
+main[data-transfer] .satellite{opacity:var(--ring-strength)}
+main[data-imprint] .satellite{opacity:var(--bio)}
+@media(prefers-reduced-motion:no-preference){
+ .satellite{animation:turn 17s linear infinite var(--idle)}
+ .solar-toggle span:before{animation:solar 20s linear infinite var(--idle)}
+ .signature .about-sun:after{animation-name:precession;animation-duration:9s}
+ @keyframes precession{from{rotate:-28deg;scale:1}to{rotate:6deg;scale:.92 1.4}}
+ .about-sun:has(.solar-toggle:is(:hover,:focus-visible)) .satellite:before{scale:1.6}
+ .satellite:before{transition:scale .35s}
+ .entry:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.19,1,.22,1)}
+ .entry:is(:hover,:focus-within):after{transform:scaleX(1)}
+ .entry:is(:hover,:focus-within) .project-name{translate:10px}
+ .entry:is(:hover,:focus-within) a{transform:translate(3px,-3px)}
+ .hero .sky:before{animation-duration:10s}
+ html:not([data-paused]) .hero .sky{transition:translate .68s ease-out,filter .6s;translate:var(--sky-x,0px) var(--sky-y,0px)}
+}
+@media(prefers-reduced-motion:reduce){.ident[data-tracking] .guides{display:none}}
+
+.finder{display:none}
+@media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
+ [data-search],[data-search] :is(.orbit,.target,.solar-toggle){cursor:none}
+ [data-search]>.finder{
+   display:grid;place-items:center;position:fixed;z-index:5;pointer-events:none;
+   translate:-50% -50%;color:var(--ink);filter:drop-shadow(0 1px 1px var(--bg));
+   --stroke:linear-gradient(currentColor,currentColor);
+   background:
+    var(--stroke) left top,var(--stroke) left bottom,var(--stroke) right top,var(--stroke) right bottom,
+    var(--stroke) left top,var(--stroke) left bottom,var(--stroke) right top,var(--stroke) right bottom;
+   background-size:10px 2px,10px 2px,10px 2px,10px 2px,2px 10px,2px 10px,2px 10px,2px 10px;
+   background-repeat:no-repeat;
+   left:0;top:0;transition:color .28s;
+ }
+ .finder span{
+   position:absolute;top:50%;left:50%;translate:-50% -50%;
+   display:grid;grid-template-columns:5px 9ch;align-items:center;gap:8px;padding:5px 8px;
+   font:11px/1 'Courier New',monospace;letter-spacing:.06em;
+   color:var(--ink);background:var(--bg);white-space:nowrap;overflow:hidden;
+   transition:top .34s ease,grid-template-columns .3s ease
+ }
+ .finder em,.finder b{
+   grid-area:1/2;font:inherit;text-transform:uppercase;justify-self:center;
+   transition:opacity .17s ease,translate .27s ease
+ }
+ .finder b{opacity:0;translate:0 150%}
+ .finder[data-lock] em{opacity:0;translate:0 -150%}
+ .finder[data-lock] b{opacity:1;translate:0 0;transition-delay:.1s}
+ .finder[data-lock] span{top:22px;grid-template-columns:5px 18ch}
+ [data-search] .ident[data-tracking]>span,[data-search] .ident[data-tracking] .object-name{display:none}
+ .finder i{width:5px;height:5px;background:var(--sun)}
+ html:not([data-paused]) .finder:not([data-lock]) i{animation:searchPulse 1.45s ease-in-out infinite}
+ @keyframes searchPulse{50%{opacity:.35}}
+ [data-search]>.finder[data-lock]{color:var(--sun)}
+ [data-search] .ident[data-tracking]{scale:1;transition:opacity .16s .31s}
+ [data-search] .ident[data-tracking] .readout{animation-delay:.42s}
+ [data-search] .ident[data-tracking] .scan{animation-delay:.32s}
+}
+
+/* Move the printed layers within the scroll and entrance transforms. */
+.ridge-ink{transform-origin:72% 45%}
+@media(prefers-reduced-motion:no-preference){
+ .ridge-ink{
+   animation:rangeDrift 18s ease-in-out infinite alternate var(--idle);
+   translate:calc(var(--pan,0px) * -.55) 0;
+   transition:translate .85s ease-out
+ }
+ .ledge .ridge-ink{
+   animation:ledgeDrift 14s ease-in-out infinite alternate var(--idle);
+   translate:calc(var(--pan,0px) * -1.4) 0;
+   transition-duration:.62s
+ }
+ .bay i{transform-origin:56% 0;animation:swell 4.8s ease-in-out infinite alternate var(--idle)}
+ .bay i:nth-child(2){animation-duration:3.4s;animation-delay:-2s;animation-direction:alternate-reverse}
+ .bay i:last-child{animation-duration:2.6s;animation-delay:-1.2s}
+ @keyframes rangeDrift{from{transform:scale(1.012)}to{transform:translate3d(-.38%,.36%,0) scale(1.036)}}
+ @keyframes ledgeDrift{from{transform:scale(1.035)}to{transform:translate3d(.74%,-.65%,0) scale(1.063)}}
+ @keyframes swell{
+   from{transform:translateX(-1.2%) scale(1.04,.98);opacity:.45}
+   48%{opacity:1}
+   to{transform:translateX(1.2%) scale(1.04,1.05);opacity:.68}
+ }
+ html[data-paused] .ridge-ink{translate:none}
+}
+@media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
+ [data-subject].observatory,[data-subject].low-moon{pointer-events:auto}
+ [data-search] .probe{cursor:none}
+ [data-search] .probe:hover:not(:focus-visible) :is(span),[data-search] .probe:hover:not(:focus-visible):before{opacity:0}
+ .shore{pointer-events:none}
+ .finder[data-plate]{box-shadow:inset 0 0 0 1px var(--line)}
+ .finder[data-plate] .finder-dot{
+   position:absolute;left:calc(var(--pointer-x) - var(--frame-x));top:calc(var(--pointer-y) - var(--frame-y));
+   translate:-50% -50%;width:13px;height:13px;
+   background:var(--stroke) center/100% 1px no-repeat,var(--stroke) center/1px 100% no-repeat
+ }
+ .finder[data-plate] span{top:0;grid-template-columns:5px 17ch}
+}

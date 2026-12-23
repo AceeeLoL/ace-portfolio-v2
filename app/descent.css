@@ -1,0 +1,59 @@
+main{--edge:var(--gutter)}
+.hero{view-timeline-name:--departure}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  html:not(.printing) .hero :is(.scene,.sky,.orbit,.sun-id,.engraving,.terrain:not(.ledge),.summit,.summit-id){
+   animation:depth linear both;
+   animation-timeline:--departure;
+   animation-range:exit 0% exit 100%;
+   --distance:0svh;
+  }
+  html:not(.printing) .hero .scene{--distance:15svh}
+  html:not(.printing) .hero .sky{--distance:34svh}
+  html:not(.printing) .hero :is(.orbit,.sun-id){--distance:26svh}
+  html:not(.printing) .hero :is(.terrain:not(.ledge),.summit,.summit-id){--distance:11svh}
+  html:not(.printing) .hero .engraving{--distance:18svh}
+  .hero .scene:after{mask-image:linear-gradient(black 65%,transparent)}
+  .spread{view-timeline-name:--project}
+  .spread h3,.spread figure>figcaption{
+    animation:typeset linear both;
+    animation-timeline:--project;
+    animation-range:entry 0% exit 100%;
+  }
+  .spread figure>figcaption{animation-direction:reverse}
+  .spread figure :is(.plate,.exposure,.vinyl){
+    animation:liftPlate linear both;
+    animation-timeline:--project;
+    animation-range:cover 55% exit 95%;
+  }
+ }
+}
+@keyframes depth{to{transform:translateY(var(--distance));opacity:.2}}
+@keyframes typeset{from{transform:translateY(2.5svh)}to{transform:translateY(-2.5svh)}}
+@keyframes liftPlate{to{transform:translateY(-5svh) scale(.94);opacity:.25}}
+.solar-transfer{display:none;position:fixed;top:0;left:0;overflow:visible;pointer-events:none;z-index:5}
+@media(prefers-reduced-motion:no-preference){
+ main[data-imprint] .hero .scene,
+ main[data-imprint] .hero .orbit{animation:none!important}
+ main[data-imprint] .hero .orbit{transform:var(--sun-transform);opacity:var(--disc-fade);pointer-events:none}
+ main[data-imprint] .hero .orbit span:before{opacity:var(--disc-fade)}
+ main[data-transfer] .solar-toggle span:after{opacity:var(--ring-strength)}
+ main[data-imprint] .hero .scene:after,
+ main[data-imprint] .hero .terrain,
+ main[data-imprint] .hero .engraving{opacity:var(--art-fade);animation:none!important}
+ main[data-imprint] .hero .ledge{transform:translateY(var(--ledge-shift))}
+ main[data-imprint] .hero .terrain:not(.ledge){transform:translateY(var(--ridge-shift))}
+ main[data-imprint] .hero :is(.ident,.target){display:none}
+ main[data-imprint]:not([data-imprint="departing"]) .hero :is(section,footer){visibility:hidden}
+ main[data-transfer]:not([data-transfer="landing"]) #work .chapter{pointer-events:none}
+ 
+ main[data-imprint] .hero :is(section,footer){opacity:var(--copy-fade)}
+ main[data-transfer] .server-stack{visibility:hidden}
+ main[data-transfer] #work .chapter{opacity:var(--ruler-fade)}
+ main[data-transfer] #work .chapter:focus-within{opacity:1}
+ .network .server-stack .rack{animation:none}
+ @media(max-width:760px){
+  main[data-transfer] #gridlock .project-title{opacity:var(--title-fade);animation:none}
+ }
+}
+

@@ -1,0 +1,125 @@
+@keyframes transmit{to{stroke-dashoffset:-184}}
+.signal{animation:transmit 3s linear infinite}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .project-title,.project-copy{animation:imprint linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+  /* All parts share the plate’s position, including mirrored SVG groups. */
+  .plate{view-timeline-name:--assembly}
+  .network :where(.blueprint,.rack,.cabinet,.bezel,.keyboard,.branch,.trunk,.prompt,.online){
+    animation:assemble 1s cubic-bezier(.22,.66,.33,1) both;
+    animation-timeline:--assembly;
+  }
+  .network .blueprint{animation-range:entry 0% entry 44%}
+  .network .rack{--offset:translateY(-52px)}
+  .network .cabinet{--offset:translate(-34px,-42px);animation-range:entry 30% entry 64%}
+  .network .bezel{--offset:translate(-43px,40px);animation-range:entry 44% entry 72%}
+  .network .keyboard{--offset:translate(-20px,56px);animation-range:entry 55% entry 81%}
+  .network :is(.branch,.trunk){
+    stroke-dasharray:1;
+    animation-name:wire;
+    animation-timing-function:linear;
+    animation-range:entry 69% entry 87%;
+  }
+  .network .trunk{animation-range:entry 87% entry 94%}
+  .network :is(.prompt,.online){--offset:translateY(0);animation-range:entry 93% entry 100%}
+
+ }
+}
+
+@keyframes imprint{from{opacity:0;transform:translateY(30px)}}
+@keyframes assemble{from{opacity:0;transform:var(--offset,translateY(18px))}to{opacity:1;transform:translateY(0)}}
+@keyframes wire{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.plate{position:relative;width:min(100%,79.67svh);margin:auto}
+.network{height:auto}
+.probe{position:absolute;top:40%;width:32%;height:38%;cursor:help}
+.node-0{left:4%}.node-1{top:15%;left:38%;width:24%;height:37%}.node-2{right:4%}
+.probe:before,.probe span{position:absolute;opacity:0;transition:opacity .18s,scale .24s;pointer-events:none}
+.probe:before{content:'';inset:0;border:1px dashed var(--ink);scale:1.08}
+.probe span{bottom:100%;left:0;font:11px/1.4 monospace;white-space:nowrap;background:var(--ink);color:var(--bg);padding:3px 6px}
+.probe:is(:hover,:focus-visible,:active):before,.probe:is(:hover,:focus-visible,:active) span{opacity:1;scale:1}
+@media(hover:none){.probe:focus:before,.probe:focus span{opacity:1;scale:1}}
+@media(max-width:760px){.probe span{font-size:9px}}
+.exposure{position:relative;width:min(100%,92svh);aspect-ratio:1.22;margin:auto;view-timeline-name:--exposure}
+.negative,.alignment{position:absolute;inset:12% 8% auto;aspect-ratio:1.5}
+.negative{border:1px solid var(--line)}
+.negative:before{content:'';position:absolute;inset:0;background:currentColor;mask:var(--source) center/100% 100% no-repeat;mask-mode:luminance}
+.lake{--source:url(/basin.webp)}
+.planet{--source:url(/orbital.webp);color:var(--sun)}
+.planet:before{mask-image:url(/orbital.webp),linear-gradient(white 49%,transparent 82%);mask-mode:luminance,alpha;mask-composite:intersect}
+.negative span,.balance{font:11px monospace;letter-spacing:.08em;text-transform:uppercase}
+.negative span{position:absolute;bottom:calc(100% + 10px)}
+.lake span{left:0}.planet span{right:0}
+.alignment i{position:absolute;width:15px;height:15px;border:solid currentColor;border-width:1px 0 0 1px;inset:-5px auto auto -5px}
+.alignment i:nth-child(2){left:auto;right:-5px;rotate:90deg}
+.alignment i:nth-child(3){top:auto;bottom:-5px;rotate:270deg}
+.alignment i:nth-child(4){inset:auto -5px -5px auto;rotate:180deg}
+.balance{position:absolute;left:20%;right:20%;bottom:7%;display:flex;align-items:center;gap:12px}
+.balance i{flex:1;height:8px;position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5%)}
+.balance i:after{content:'';position:absolute;inset:-3px 0;border-left:3px solid var(--sun);transform:translateX(50%)}
+.balance span:last-child{color:var(--sun)}
+#work{--run:74svh;position:relative;isolation:isolate;background:var(--bg);outline:none}
+#work:after{content:"";display:block;height:var(--run)}
+.anchors{position:absolute;top:0;left:0;height:var(--run);width:1px;pointer-events:none}
+.work-anchor{position:absolute;width:1px;height:1px}
+.work-panel{position:sticky;top:0;box-sizing:border-box;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav-height) + var(--bar-gap)) var(--gutter) 4svh}
+.work-panel:before{content:'';position:absolute;inset:0;background:url(/grain.png);opacity:.075;pointer-events:none;z-index:2}
+.chapter,.serial,.tools,.spread figcaption{font:12px/1.4 'Courier New',monospace;letter-spacing:.065em;text-transform:uppercase}
+.chapter{display:flex;align-items:center;gap:3vw;border-block:1px solid var(--line);padding:15px 0}
+.chapter h2{font-size:clamp(18px,2vw,30px);letter-spacing:-.05em}
+.track{height:8px;position:relative;flex:1;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10px)}
+.track:before{content:'';position:absolute;top:50%;width:100%;height:1px;background:var(--line)}
+.track i{display:block;position:absolute;top:50%;width:100%;height:1px;background:var(--sun);transform-origin:left;transform:scaleX(var(--progress,0))}
+.track:after{content:'';position:absolute;top:50%;left:calc(100% * var(--progress,0));width:12px;height:12px;border-radius:50%;background:var(--sun);translate:-50% -50%}
+.work-layout{display:grid;grid-template-columns:49% 49%;gap:2%;align-items:center;flex:1}
+.directory{border-top:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:1fr 44px;border-bottom:1px solid var(--line);position:relative}
+.entry button{display:grid;grid-template-columns:3em 1fr;align-items:center;text-align:left;padding:clamp(13px,2.2svh,35px) 0;text-transform:none}
+.project-name{font:italic min(4.7vw,7.5svh)/1.07 'Times New Roman',serif;letter-spacing:-.065em;transition:translate .36s,color .36s}
+.tools{grid-column:2;margin-top:8px;font-size:11px}
+.entry a{align-self:center;display:grid;place-items:center;height:44px;color:inherit;font-size:25px;text-decoration:none;transition:transform .24s}
+.entry a:hover{transform:translate(3px,-3px);color:var(--sun)}
+.entry[data-selected=true] :is(.serial,.project-name,a){color:var(--sun)}
+.entry[data-selected=true] .project-name{translate:5px}
+.summary{grid-column:1/-1;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s,opacity .24s}
+.summary>div{overflow:hidden}
+.summary p{margin:0 0 22px 36px;font-size:clamp(14px,1.17vw,19px);max-width:38ch}
+.entry[data-selected=true] .summary{grid-template-rows:1fr;opacity:1}
+.spread{margin:0;min-width:0;text-align:center}
+.stage{width:min(100%,72svh);aspect-ratio:640/530;margin:auto;position:relative}
+.art-layer,.bridge{position:absolute;inset:0;width:100%;height:100%;display:grid;align-items:center}
+.art-layer:not(:first-child),.bridge{opacity:0}
+.art-layer[inert]{pointer-events:none}
+.bridge{pointer-events:none}
+.network,.stage .vinyl{width:100%;height:auto;display:block}
+.spread figcaption{font-size:11px;animation:imprint .35s both}
+@media(max-width:760px){
+ #work{--run:64svh}
+ .work-panel{padding-bottom:2svh}
+ .chapter{padding:10px 0;gap:5vw}
+ .work-layout{display:flex;flex-direction:column-reverse;justify-content:center;gap:2svh}
+ .spread,.directory{width:100%}
+ .stage{width:min(92%,40svh)}
+ .spread figcaption,.tools,.serial,.chapter{font-size:10px}
+ .entry button{padding:1.35svh 0;grid-template-columns:26px 1fr}
+ .entry{grid-template-columns:1fr 40px}
+ .project-name{font-size:min(8.4vw,4.7svh)}
+ .tools{margin-top:3px}
+ .summary p{margin:0 0 10px 26px;font-size:13px;max-width:40ch}
+}
+@media(prefers-reduced-motion:reduce){#work{--run:32svh}}
+.stage .planet{transform:translate(calc((1 - var(--align,1))*12%),-0%) rotate(calc((1 - var(--align,1))*6deg))}
+.stage .lake{transform:translateX(calc((var(--align,1) - 1)*12%))}
+
+
+.art-layer[aria-hidden=true] *,.art-layer[aria-hidden=true] *:before{animation-play-state:paused!important}
+@media(max-height:690px) and (max-width:760px){
+ .stage{width:min(85%,32svh)}
+ .work-layout{gap:1svh}
+ .entry button{padding:7px 0}
+ .summary p{font-size:12px}
+}
+@media(max-height:550px){
+ .work-panel{position:relative}
+ #work{--run:20svh}
+}
+
