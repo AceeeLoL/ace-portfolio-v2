@@ -4,7 +4,7 @@
  view-timeline-name:--closing;
 }
 #contact:before{content:'';position:absolute;top:0;inset-inline:var(--gutter);border-top:1px solid var(--line)}
-#contact:after{content:'';position:absolute;inset:0;background:url(/grain.png);opacity:.08;pointer-events:none}
+#contact:after{content:'';position:absolute;inset:0;background:url(../public/grain.png);opacity:.08;pointer-events:none}
 .contact-copy{position:relative;order:-1;width:49%}
 .contact-copy h2{font:italic clamp(68px,7.8vw,160px)/1.04 'Times New Roman',serif;margin-bottom:24px}
 .contact-copy h2 span{color:var(--sun)}
@@ -24,7 +24,7 @@ dialog .social-links a{font-size:12px}
 #contact .sky{mask-image:linear-gradient(transparent,black 45%,transparent 96%)}
 .signature-name{display:block;width:min(72%,300px);margin-top:26px;rotate:-5deg;overflow:visible}
 .coast{position:absolute;isolation:isolate;pointer-events:none;inset:auto 0 max(9svh,64px);height:clamp(280px,39svh,34vw);z-index:-1}
-.shore{position:absolute;inset:0;background:var(--ink);mask:url(/coast.png) center/100% 100% no-repeat;mask-mode:luminance;opacity:.87}
+.shore{position:absolute;inset:0;background:var(--ink);mask:url(../public/coast.png) center/100% 100% no-repeat;mask-mode:luminance;opacity:.87}
 .coast .observatory{position:absolute;z-index:1;bottom:60%;left:62%;width:34%;max-height:59svh;overflow:visible;transform-origin:60% 92%}
 .low-moon{position:absolute;left:35%;bottom:55%;width:10%;aspect-ratio:1;border-radius:50%;translate:-50%;background:repeating-linear-gradient(transparent 0 2px,#10101077 2px 3px),var(--sun)}
 .low-moon:after{content:'';position:absolute;inset:-17%;border-radius:50%;border:1px solid var(--line)}
@@ -55,8 +55,8 @@ dialog .social-links a{font-size:12px}
    @keyframes moonset{from{transform:translateY(-38%)}}
  }
 }
-.bay{position:absolute;left:0;bottom:0;width:62.5%;height:53%;overflow:hidden;mask:url(/bay.png) center/100% 100%;mask-mode:luminance}
+.bay{position:absolute;left:0;bottom:0;width:62.5%;height:53%;overflow:hidden;mask:url(../public/bay.png) center/100% 100%;mask-mode:luminance}
 .bay i{position:absolute;inset:0;background:var(--ink);mask:var(--ripples) center/100% 100%;mask-mode:luminance;opacity:.85}
-.bay i:first-child{--ripples:url(/ripple-0.png)}
-.bay i:nth-child(2){--ripples:url(/ripple-1.png)}
-.bay i:last-child{--ripples:url(/ripple-2.png)}
+.bay i:first-child{--ripples:url(../public/ripple-0.png)}
+.bay i:nth-child(2){--ripples:url(../public/ripple-1.png)}
+.bay i:last-child{--ripples:url(../public/ripple-2.png)}

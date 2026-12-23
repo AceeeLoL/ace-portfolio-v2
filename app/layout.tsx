@@ -1,3 +1,4 @@
+import {basePath} from './basePath'
 import './style.css'
 export const metadata={title:'acelosa.dev'}
 export default function Layout({children}:{children:React.ReactNode}){
@@ -8,7 +9,7 @@ export default function Layout({children}:{children:React.ReactNode}){
  if(localStorage.ambient==='off')d.setAttribute('data-paused','')
  if(localStorage.theme==='light')d.dataset.theme='light'
  const preview=${process.env.NODE_ENV==='development'?"new URLSearchParams(location.search).get('intro')==='1'":'false'}
- if(location.pathname==='/'&&!location.hash&&(preview||!localStorage.printed)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(location.pathname===${JSON.stringify(basePath+'/')}&&!location.hash&&(preview||!localStorage.printed)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  d.classList.add('printing')
  window.printEnd=setTimeout(()=>d.classList.remove('printing'),2200)
  if(!preview)localStorage.printed='yes'

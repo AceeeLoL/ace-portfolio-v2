@@ -1,6 +1,6 @@
 @media(max-width:760px){
- .hero .terrain{--plate-art:url(/range-mobile.webp)}
- .hero .ledge{--plate-art:url(/ledge-mobile.webp)}
+ .hero .terrain{--plate-art:url(../public/range-mobile.webp)}
+ .hero .ledge{--plate-art:url(../public/ledge-mobile.webp)}
 }
 .processor{display:block;width:min(87%,390px);margin-top:24px}
 .chip-lid{transform:translateY(-48px)}

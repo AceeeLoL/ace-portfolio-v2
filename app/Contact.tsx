@@ -1,3 +1,4 @@
+import {basePath} from './basePath'
 import Signature from './Signature'
 import {Observatory} from './Plates'
 import {useEffect,useRef,useState} from 'react'
@@ -32,7 +33,7 @@ export function ContactLinks(){
    <div className="social-links">
      <a href={profile.github}>GitHub ↗</a>
      <a href={profile.linkedin}>LinkedIn ↗</a>
-     <a href="/resume">Résumé ↗</a>
+     <a href={basePath+"/resume/"}>Résumé ↗</a>
    </div>
  </div>
 }

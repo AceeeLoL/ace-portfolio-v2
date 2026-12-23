@@ -9,7 +9,7 @@ html:not([data-paused]):not([data-menu-open]):not([data-background]):not([data-s
 }
 @media(max-width:340px){header nav{gap:7px}.motion-control{min-width:28px}}
 .hero .orbit:after,.network .signal{animation-play-state:var(--idle)}
-.sky:before{content:'';position:absolute;inset:-3%;background:url(/stars.svg) center/cover;transform:rotate(180deg);opacity:.2;animation:starlight 19s ease-in-out infinite alternate var(--idle)}
+.sky:before{content:'';position:absolute;inset:-3%;background:url(../public/stars.svg) center/cover;transform:rotate(180deg);opacity:.2;animation:starlight 19s ease-in-out infinite alternate var(--idle)}
 .meteor{position:absolute;top:12%;left:49%;height:1px;width:clamp(45px,7vw,110px);background:linear-gradient(90deg,currentColor,transparent);opacity:0;animation:meteor 26s linear 6s infinite var(--idle)}
 .orbit span:before{animation:solar 28s linear infinite var(--idle)}
 @keyframes starlight{from{translate:-1% 0;opacity:.08}to{translate:1% -1%;opacity:.48}}

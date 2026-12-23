@@ -43,9 +43,9 @@
 .negative,.alignment{position:absolute;inset:12% 8% auto;aspect-ratio:1.5}
 .negative{border:1px solid var(--line)}
 .negative:before{content:'';position:absolute;inset:0;background:currentColor;mask:var(--source) center/100% 100% no-repeat;mask-mode:luminance}
-.lake{--source:url(/basin.webp)}
-.planet{--source:url(/orbital.webp);color:var(--sun)}
-.planet:before{mask-image:url(/orbital.webp),linear-gradient(white 49%,transparent 82%);mask-mode:luminance,alpha;mask-composite:intersect}
+.lake{--source:url(../public/basin.webp)}
+.planet{--source:url(../public/orbital.webp);color:var(--sun)}
+.planet:before{mask-image:url(../public/orbital.webp),linear-gradient(white 49%,transparent 82%);mask-mode:luminance,alpha;mask-composite:intersect}
 .negative span,.balance{font:11px monospace;letter-spacing:.08em;text-transform:uppercase}
 .negative span{position:absolute;bottom:calc(100% + 10px)}
 .lake span{left:0}.planet span{right:0}
@@ -62,7 +62,7 @@
 .anchors{position:absolute;top:0;left:0;height:var(--run);width:1px;pointer-events:none}
 .work-anchor{position:absolute;width:1px;height:1px}
 .work-panel{position:sticky;top:0;box-sizing:border-box;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav-height) + var(--bar-gap)) var(--gutter) 4svh}
-.work-panel:before{content:'';position:absolute;inset:0;background:url(/grain.png);opacity:.075;pointer-events:none;z-index:2}
+.work-panel:before{content:'';position:absolute;inset:0;background:url(../public/grain.png);opacity:.075;pointer-events:none;z-index:2}
 .chapter,.serial,.tools,.spread figcaption{font:12px/1.4 'Courier New',monospace;letter-spacing:.065em;text-transform:uppercase}
 .chapter{display:flex;align-items:center;gap:3vw;border-block:1px solid var(--line);padding:15px 0}
 .chapter h2{font-size:clamp(18px,2vw,30px);letter-spacing:-.05em}

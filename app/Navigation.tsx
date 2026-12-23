@@ -1,3 +1,4 @@
+import {basePath} from './basePath'
 import {useEffect,useRef,useState} from 'react'
 import MotionControl from './MotionControl'
 import {records} from './content'
@@ -120,7 +121,7 @@ export default function Navigation({finish,contact,theme}:{finish:()=>void,conta
            </a>)}
          </nav>
        </div>
-       <div className="sheet-bar"><span>Naga City, PH</span><a href="/resume">Résumé ↗</a></div>
+       <div className="sheet-bar"><span>Naga City, PH</span><a href={basePath+"/resume/"}>Résumé ↗</a></div>
      </div>
    </dialog>
  </>

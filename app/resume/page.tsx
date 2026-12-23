@@ -1,3 +1,4 @@
+import {basePath} from '../basePath'
 import {profile} from '../content'
 import {contacts,sections} from './data'
 import './resume.css'
@@ -6,8 +7,8 @@ import './resume.css'
 export default function Resume(){
  return <main className="resume">
    <div className="resume-bar">
-     <a href="/#records">← Portfolio</a>
-     <a href="/Luigi-Ace-Losa-Resume.pdf" download>Download PDF ↓</a>
+     <a href={basePath+"/#records"}>← Portfolio</a>
+     <a href={basePath+"/Luigi-Ace-Losa-Resume.pdf"} download>Download PDF ↓</a>
    </div>
    <h1>{profile.name}</h1>
    <p>{profile.role} · {profile.availability}</p>

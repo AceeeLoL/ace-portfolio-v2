@@ -1,3 +1,4 @@
+import {basePath} from './basePath'
 import {records} from './content'
 import './records.css'
 
@@ -35,7 +36,7 @@ export default function Records(){
    <div data-field="">
      <h2 id="records-heading">Records</h2>
      <Transit/>
-     <div className="resume-links"><a href="/resume">View résumé ↗</a><a href="/Luigi-Ace-Losa-Resume.pdf" download>Download PDF ↓</a></div>
+     <div className="resume-links"><a href={basePath+"/resume/"}>View résumé ↗</a><a href={basePath+"/Luigi-Ace-Losa-Resume.pdf"} download>Download PDF ↓</a></div>
    </div>
    <div>
      {groups.map(({category,entries})=><section className="record-group" key={category}>
