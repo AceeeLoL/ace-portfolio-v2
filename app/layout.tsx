@@ -6,6 +6,11 @@ export default function Layout({children}:{children:React.ReactNode}){
  <script dangerouslySetInnerHTML={{__html:`
  try{
  const d=document.documentElement
+ if('IntersectionObserver' in window && !location.hash){
+   d.setAttribute('data-defer-art','')
+   const fallback=window.setTimeout(()=>d.removeAttribute('data-defer-art'),10000)
+   window.addEventListener('art-observed',()=>clearTimeout(fallback),{once:true})
+ }
  if(localStorage.ambient==='off')d.setAttribute('data-paused','')
  if(localStorage.theme==='light')d.dataset.theme='light'
  const preview=${process.env.NODE_ENV==='development'?"new URLSearchParams(location.search).get('intro')==='1'":'false'}

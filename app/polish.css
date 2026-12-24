@@ -68,3 +68,14 @@
  html{scroll-behavior:auto}
  .hero .sky{translate:none}
 }
+/* The portrait crop spans 180vw. Keep the full plates for dense displays. */
+@media(min-aspect-ratio:121/100) and (max-width:1750px) and (max-resolution:1dppx),
+      (min-aspect-ratio:121/100) and (max-width:1400px) and (max-resolution:1.25dppx),
+      (min-aspect-ratio:121/100) and (max-width:1160px) and (max-resolution:1.5dppx){
+ @media(min-width:761px){
+   .hero .terrain{--plate-art:url(../public/range-1920.webp)}
+   .hero .ledge{--plate-art:url(../public/ledge-1920.webp)}
+ }
+}
+html[data-defer-art] #work:not([data-ready]) .negative:before,
+html[data-defer-art] #contact:not([data-ready]) :is(.shore,.bay,.bay i){display:none}

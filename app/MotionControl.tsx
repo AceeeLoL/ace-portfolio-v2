@@ -5,6 +5,14 @@ export default function MotionControl(){
  const [paused,setPaused]=useState(false)
  useEffect(()=>{
    const root=document.documentElement
+   const nearby=new IntersectionObserver(entries=>{
+     for(const entry of entries)if(entry.isIntersecting){
+       entry.target.setAttribute('data-ready','')
+       nearby.unobserve(entry.target)
+     }
+   },{rootMargin:'400px 0px'})
+   document.querySelectorAll('#work,#contact').forEach(el=>nearby.observe(el))
+   window.dispatchEvent(new Event('art-observed'))
    try{setPaused(localStorage.ambient==='off')}catch{}
    const visible=new IntersectionObserver(entries=>{
      for(const entry of entries) entry.target.toggleAttribute('data-visible',entry.isIntersecting && entry.intersectionRatio>=.18)
@@ -13,13 +21,25 @@ export default function MotionControl(){
    const hero=document.querySelector<HTMLElement>('.hero')!
    const sky=hero.querySelector<HTMLElement>('.sky')!
    const scene=hero.querySelector<HTMLElement>('.scene')!
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+   let frame=0,x=0,y=0
+   function paint(){
+     frame=0
+     if(reduced.matches||root.matches('[data-scrolling],[data-paused]'))return
+     const dx=x/innerWidth-.5
+     scene.style.setProperty('--pan',dx*14+'px')
+     sky.style.setProperty('--sky-x',-dx*32+'px')
+     sky.style.setProperty('--sky-y',(0.5-y/innerHeight)*20+'px')
+   }
    function drift(event:PointerEvent){
-     if(event.pointerType!=='mouse'||root.hasAttribute('data-scrolling'))return
-     scene.style.setProperty('--pan', ((event.clientX/innerWidth-.5)*14)+'px')
-     sky.style.setProperty('--sky-x',(0.5-event.clientX/innerWidth)*32+'px')
-     sky.style.setProperty('--sky-y',(0.5-event.clientY/innerHeight)*20+'px')
+     if(event.pointerType!=='mouse'||reduced.matches||root.matches('[data-scrolling],[data-paused]'))return
+     x=event.clientX
+     y=event.clientY
+     if(!frame)frame=requestAnimationFrame(paint)
    }
    function recenter(){
+     cancelAnimationFrame(frame)
+     frame=0
      scene.style.removeProperty('--pan')
      sky.style.removeProperty('--sky-x')
      sky.style.removeProperty('--sky-y')
@@ -39,6 +59,8 @@ export default function MotionControl(){
    visibility()
    return ()=>{
      visible.disconnect()
+     nearby.disconnect()
+     cancelAnimationFrame(frame)
      hero.removeEventListener('pointermove',drift)
      hero.removeEventListener('pointerleave',recenter)
      window.removeEventListener('scroll',scrolling)
