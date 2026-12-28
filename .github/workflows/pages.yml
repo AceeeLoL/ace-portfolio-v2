@@ -1,5 +1,9 @@
 name: Publish portfolio to GitHub Pages
-on: workflow_dispatch
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,6 +32,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
