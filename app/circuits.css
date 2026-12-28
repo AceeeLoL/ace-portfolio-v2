@@ -1,0 +1,25 @@
+.skills dl>div{position:relative}
+.skills dt{width:fit-content}
+.skills dt:focus-visible{outline:1px solid var(--sun);outline-offset:4px}
+.circuit{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;visibility:hidden}
+.skills[data-wired] .circuit{visibility:visible}
+.trace-line,.trace-pulse,.circuit circle{stroke:var(--sun)}
+.trace-line{stroke-width:1.15;opacity:.36;stroke-dasharray:1;transition:opacity .22s,stroke-width .22s}
+.circuit circle{fill:var(--bg);transition:fill .22s}
+.trace-pulse{opacity:0;stroke-linecap:round;stroke-width:2}
+.skills dl>div:is(:hover,:focus-within,:active) .trace-line{opacity:1;stroke-width:1.85}
+.skills dl>div:is(:hover,:focus-within,:active) circle{fill:var(--sun)}
+@media(max-width:760px){
+ .skills dl>div{padding-left:39px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .trace-line{stroke-dashoffset:calc(1 - var(--connections,1))}
+ .circuit circle{opacity:var(--connections,1)}
+ .trace-pulse{stroke-dasharray:.065 1;animation:signalPath 7.2s linear infinite var(--idle)}
+ .skills dl:is(:hover,:focus-within) .trace-pulse,.plate-pair[data-retract] .trace-pulse{display:none}
+ @keyframes signalPath{
+   0%{stroke-dashoffset:.065;opacity:0}
+   4%,16%{opacity:.85}
+   22%,100%{stroke-dashoffset:-1;opacity:0}
+ }
+}

@@ -13,7 +13,7 @@ export default function Exposure(){
    <div className="negative planet"><span>B / Orbit</span></div>
    <div className="alignment"><i/><i/><i/><i/></div>
    <div className="balance"><span>A</span><i/><span>B</span></div>
-   <input type="range" min="0" max="100" defaultValue="50" aria-label="Blend mountain lake with ringed planet"
+   <input type="range" min="0" max="100" defaultValue="50" aria-label="Illustration: blend the mountain lake and ringed planet"
      onInput={event=>blend(event.currentTarget.valueAsNumber)}
      onPointerMove={event=>{
        if(event.pointerType!=='mouse'||event.buttons)return

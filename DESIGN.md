@@ -37,8 +37,8 @@ Persist the selected theme across visits. Let the change spread from the sun. Ma
 1. **Hero.** Give the terrain the largest visual area. Keep Luigi Ace Losa, role, internship availability, View work and Get in touch in the lower introduction. Keep the sky clear of an ACE wordmark or replacement headline.
 2. **About.** Introduce Ace in a casual first-person voice. Use concrete details about his studies, technical curiosity and interests. The textured solar disc with its orbit and satellite is the illustration. Keep the retired mountain seal and vinyl-to-emblem transition out of this scene.
 3. **Selected Work.** Keep one compact index beside one shared illustration. Scrolling, hovering, keyboard focus and tapping should select the same projects. Keep each repository link distinct from the preview control.
-4. **Technical toolkit.** Pair grouped skills with an engraved exploded processor. Separate its layers and draw the circuit traces as the section enters view. Present data and AI engineering as interests explored through Python and SQL coursework. Avoid proficiency ratings and invented claims.
-5. **Records.** Align education and experience with the toolkit columns. Pair the heading with an engraved planet, calibrated orbital ring and constellation points and draw the orbital arc on scroll. On phones, keep the planet beside the heading and stack the entries beneath it.
+4. **Toolkit.** Keep three concise groups with data first and the full skills list in the résumé. Separate the engraved processor layers as the section enters view. On the way to Records, retract the traces, close the layers and turn the core into the planet and its rings. Keep this reversible with native scrolling, no pinning or snapping. On phones route the small core along the right edge. With reduced motion show both complete illustrations. Avoid proficiency ratings and invented claims.
+5. **Records.** Link Education to a hollow orbit marker and Experience to a vermilion diamond. Move them slowly, pause and highlight the corresponding marker on hover or focus, and keep the text still and visible. Respect ambient pause and reduced motion. On phones keep the planet beside the heading and stack the entries beneath it.
 
 6. **Contact and footer.** Close with a coastal radio observatory, engraved islands and moonlight across the water. Draw the Luigi Ace Losa signature below the contact options. Keep the dish array to the right of the text on desktop and beneath it on phones. Pulse the signal arcs only while visible and respect ambient pause. Keep the contact text stationary and immediately usable. Share email, Copy email, GitHub, LinkedIn and résumé links with the quick Contact dialog. Keep Back to top in the footer.
 
@@ -78,6 +78,8 @@ Use [Finder](app/Finder.tsx) for the frame, [Identification](app/Identification.
 Keep the native cursor over navigation, text and controls outside the artwork. Touch and keyboard users must be able to identify subjects and operate the eclipse without the custom cursor. Reduced motion should show stable artwork and immediate feedback.
 
 ## Performance and responsive artwork
+
+The 1200 × 630 sharing image uses the same seeded terrain and stars as the homepage. Run `node art/share.mjs` with Node 22.18+ after changing the artwork, public name or role. Check the role clears the left ridge before publishing. Keep the homepage title `acelosa.dev` and use a descriptive title for the résumé.
 
 Run `node art/coast.mjs` to regenerate the contact panorama. Keep the original terrain plates at full resolution for desktop. Run `node art/mobile.mjs` after changing the landscape to rebuild the 1440 px mobile WebP variants. Pause canvas drawing during scrolling and when the menu is open. Batch cursor updates per frame and keep the viewfinder inside viewport edges. Prefer a static illustration when scroll timelines or motion are unavailable.
 

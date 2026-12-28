@@ -9,6 +9,7 @@ import Navigation from './Navigation'
 import Engraving from './Engraving'
 import Work from './Work'
 import Records from './Records'
+import PlateTransition from './PlateTransition'
 import Contact,{ContactLinks} from './Contact'
 import About,{Toolkit} from './About'
 import {profile} from './content'
@@ -23,11 +24,19 @@ export default function Home(){
  const dialog=useRef<HTMLDialogElement>(null)
  const [eclipse,setEclipse]=useState(false)
  useEffect(()=>{
-   const key=(e:KeyboardEvent)=>{if(e.key==='Escape')finish()}
+   if(!document.documentElement.classList.contains('printing'))return
+   const key=(e:KeyboardEvent)=>{if(e.key==='Escape')skip()}
    const events=['wheel','touchmove','scroll']
-   events.forEach(event=>window.addEventListener(event,finish,{passive:true}))
+   function cleanup(){
+     events.forEach(event=>window.removeEventListener(event,skip))
+     window.removeEventListener('keydown',key)
+     clearTimeout(timer)
+   }
+   function skip(){finish();cleanup()}
+   const timer=window.setTimeout(cleanup,2200)
+   events.forEach(event=>window.addEventListener(event,skip,{passive:true}))
    window.addEventListener('keydown',key)
-   return ()=>{events.forEach(event=>window.removeEventListener(event,finish));window.removeEventListener('keydown',key)}
+   return cleanup
  },[])
  function open(title:string){finish();setPanel(title);dialog.current?.showModal()}
  function theme(){
@@ -75,8 +84,10 @@ export default function Home(){
  <SolarTransfer/>
  <About eclipse={eclipse} toggle={()=>setEclipse(!eclipse)}/>
  <Work/>
- <Toolkit/>
- <Records/>
+ <PlateTransition>
+   <Toolkit/>
+   <Records/>
+ </PlateTransition>
  <Contact/>
  <dialog ref={dialog} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
  <article><button className="close" aria-label="Close" onClick={()=>dialog.current?.close()}>×</button>

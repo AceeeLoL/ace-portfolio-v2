@@ -6,7 +6,7 @@ import './navigation.css'
 
 const chapters=[
  ['top','Opening'],['about','About'],['work','Selected Work'],
- ['toolkit','Technical toolkit'],['records','Records'],['contact','Contact']
+ ['toolkit','Toolkit'],['records','Records'],['contact','Contact']
 ].filter(([id])=>id!=='records'||records.some(group=>group.entries.length))
 const number=(i:number)=>String(i+1).padStart(2,'0')
 
@@ -117,7 +117,7 @@ export default function Navigation({finish,contact,theme}:{finish:()=>void,conta
            {chapters.map(([id,title],i)=><a href={'#'+id} key={id} aria-current={id===current?'location':undefined}
              onPointerEnter={()=>setPreview(i)} onFocus={()=>setPreview(i)}
              onClick={event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey)jump(id)}}>
-             <span>{number(i)}</span>{title}<span aria-hidden="true">{id===current?'●':'↘'}</span>
+             <span>{number(i)}</span>{id==='records'?'Education & experience':title}<span aria-hidden="true">{id===current?'●':'↘'}</span>
            </a>)}
          </nav>
        </div>

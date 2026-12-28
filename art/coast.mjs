@@ -50,4 +50,6 @@ for(let i=0;i<138;i++){
  path(d,.22+rand()*.6,.8)
 }
 svg+='</g></svg>'
-await sharp(Buffer.from(svg)).flatten({background:'#000'}).greyscale().png({palette:true,colours:64}).toFile('public/coast.png')
+const engraving=await sharp(Buffer.from(svg)).flatten({background:'#000'}).greyscale().png({palette:true,colours:64}).toBuffer()
+await sharp(engraving).webp({lossless:true,effort:6}).toFile('public/coast.webp')
+await sharp(engraving).resize(1600).webp({lossless:true,effort:6}).toFile('public/coast-mobile.webp')

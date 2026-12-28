@@ -11,7 +11,14 @@ function scrub(value:number){
  return first+ease(clamp((value-first-.22)/.56))
 }
 
-function morph(stage:HTMLElement,value:number){
+function stageElements(stage:HTMLElement){
+ const bridge=stage.querySelector<SVGSVGElement>('.bridge')!
+ return {stage,bridge,layers:stage.querySelectorAll<HTMLElement>('.art-layer'),
+   core:bridge.querySelector('path')!,group:bridge.querySelector('g')!,
+   rings:bridge.querySelectorAll('ellipse')}
+}
+
+function morph({stage,bridge,layers,core,group,rings}:ReturnType<typeof stageElements>,value:number){
  const t=value>1?value-1:value
  const bend=Math.sin(t*Math.PI)
  const before=value<=1
@@ -19,25 +26,22 @@ function morph(stage:HTMLElement,value:number){
  stage.style.setProperty('--rotation',(record-1)*195+'deg')
  stage.style.setProperty('--playhead',(record-1)*600+'px')
  stage.style.setProperty('--align',(1-clamp(Math.abs(value-1)*2)).toString())
- const layers=stage.querySelectorAll<HTMLElement>('.art-layer')
  layers.forEach((layer,i)=>{
    const distance=value-i
    layer.style.opacity=String(1-ease(clamp(Math.abs(distance)*1.65)))
    layer.style.transform='scale('+(1-.16*clamp(Math.abs(distance)))+')'
  })
- const bridge=stage.querySelector<SVGSVGElement>('.bridge')!
  bridge.style.opacity=String(ease(clamp(bend*1.15)))
  if(bend<.001)return
- const core=bridge.querySelector('path')!
  const x=before?67+40*t:107-40*t
  const y=before?32+75*t:x
  const a=x*.5523*(before?t:1),b=y*.5523*(before?t:1)
  core.setAttribute('d',`M${-x} 0 C${-x} ${-b} ${-a} ${-y} 0 ${-y} S${x} ${-b} ${x} 0 S${a} ${y} 0 ${y} S${-x} ${b} ${-x} 0Z`)
  const cx=before?320+12*t:332-12*t
  const cy=before?130+82*t:212+3*t
- bridge.querySelector('g')!.setAttribute('transform',`translate(${cx} ${cy})`)
+ group.setAttribute('transform',`translate(${cx} ${cy})`)
  const tilt=before?-17*t:-17*(1-t)
- bridge.querySelectorAll('ellipse').forEach((ring,i)=>{
+ rings.forEach((ring,i)=>{
    const r=before?82+12*i+40*t:122+12*i
    ring.setAttribute('rx',String(r))
    ring.setAttribute('ry',String(r*(before?.43-.17*t:.26+.74*t)))
@@ -51,7 +55,7 @@ export default function WorkIndex({children}:{children:ReactNode}){
  const select=useRef<(index:number|null)=>void>(()=>{})
  const [current,setCurrent]=useState(0)
  useEffect(()=>{
-   const work=section.current!,art=stage.current!
+   const work=section.current!,art=stageElements(stage.current!)
    const panel=work.querySelector<HTMLElement>('.work-panel')!
    const reduced=matchMedia('(prefers-reduced-motion: reduce)')
    let frame=0,timer=0,last=0,value=0,target=-1,manual:number|null=null,progress=0
@@ -67,9 +71,9 @@ export default function WorkIndex({children}:{children:ReactNode}){
      else last=0
    }
    function go(to:number){
-     if(to===target&&value===to)return
+     if(to===target)return
+     if(Math.round(to)!==Math.round(target))setCurrent(Math.round(to))
      target=to
-     setCurrent(Math.round(to))
      if(!frame)frame=requestAnimationFrame(tick)
    }
    let scrollFrame=0
@@ -133,7 +137,7 @@ export default function WorkIndex({children}:{children:ReactNode}){
              <span className="project-name">{name}</span>
              <span className="tools">{stack}</span>
            </button>
-           <a href={profile.github+'/'+slug} aria-label={'View '+name+' on GitHub'} title="View on GitHub">↗</a>
+           <a href={profile.github+'/'+slug} aria-label={'View '+name+' on GitHub'} title="View on GitHub"><span>↗</span>GitHub</a>
            <div className="summary" aria-hidden={i!==current}><div><p>{description}</p></div></div>
          </article>
        )}

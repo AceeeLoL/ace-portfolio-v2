@@ -55,7 +55,11 @@ export default function Finder(){
      if(t<1)raf=requestAnimationFrame(animate)
      else {from=null;last=0}
    }
+   let pending:PointerEvent|null=null,pointerFrame=0
    function hide(){
+     cancelAnimationFrame(pointerFrame)
+     pointerFrame=0
+     pending=null
      if(!current)return
      cancelAnimationFrame(raf)
      raf=last=0
@@ -67,9 +71,18 @@ export default function Finder(){
      frame.removeAttribute('data-plate')
    }
    function move(event:PointerEvent){
+     if(event.pointerType!=='mouse'||!enabled.matches){hide();return}
+     pending=event
+     if(!pointerFrame)pointerFrame=requestAnimationFrame(track)
+   }
+   function track(){
+     pointerFrame=0
+     if(!pending)return
+     const event=pending
+     pending=null
      const hit=event.target as Element
      const field=hit.closest('[data-field]')
-     if(!enabled.matches||event.pointerType!=='mouse'||!field||
+     if(!hit.isConnected||!field||
         hit.closest('header,footer,dialog,a,input,button:not(.orbit,.target,.solar-toggle,.probe),.hero section,.contact-copy,h2,figcaption,.resume-links')||
         area.closest('main[data-imprint],main[data-transfer],.printing')){
        hide()

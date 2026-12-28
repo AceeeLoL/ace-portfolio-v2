@@ -1,0 +1,19 @@
+.plate-pair{position:relative;isolation:isolate}
+.plate-flight{position:absolute;top:0;left:0;width:320px;height:320px;pointer-events:none;opacity:0;z-index:1}
+@media(min-width:761px){
+ .plate-pair:has(#records) .tool-plate{width:min(86%,350px);justify-items:center}
+ .plate-pair:has(#records) .tool-plate [data-field]{width:82%}
+ .plate-pair #records>div:first-child{display:flex;flex-direction:column;align-items:flex-start}
+ .plate-pair #records .transit{order:-1;margin:0 0 12px}
+ .plate-pair #records h2{font-size:clamp(46px,5.2vw,86px)}
+ .plate-pair #records{border-top:0;position:relative}
+ .plate-pair #records:before{content:'';position:absolute;top:0;left:39%;right:0;border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .plate-pair[data-flight] .chip-base{translate:0 var(--base-shift);opacity:var(--metal)}
+ .plate-pair[data-flight] .chip-lid{translate:0 var(--lid-shift);opacity:var(--metal)}
+ .plate-pair[data-flight] .chip-traces{opacity:var(--traces);transform:scale(var(--traces),1)}
+ .plate-pair[data-flight] .planet-body{opacity:var(--world);scale:var(--world-size);transform-origin:150px 68px}
+ .plate-pair[data-flight] .transit-arc{animation:none;stroke-dasharray:1;stroke-dashoffset:var(--arc)}
+}
+@media(prefers-reduced-motion:reduce){.plate-flight{display:none}}

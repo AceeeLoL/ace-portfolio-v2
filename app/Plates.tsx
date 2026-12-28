@@ -14,13 +14,13 @@ export function Processor(){
      </g>
    </defs>
    <path d="M-185 0H185M0 -142V142M-122 -85V94M122 -85V94" strokeDasharray="2 5" opacity=".48"/>
-   <g transform="translate(0 53)">
+   <g className="chip-base" transform="translate(0 53)">
      <use href="#chip-slab"/>
      {[-1,1].map(side=><g key={side} transform={`scale(${side} 1)`}>{series(15,i=><g key={i} transform={'translate('+(i*7+8)+' '+(66-i*3.33)+')'}>
        <path d="M0 0v8l10 5"/>
      </g>)}</g>)}
    </g>
-   <g stroke="var(--sun)" strokeWidth="1.5">
+   <g className="chip-traces" stroke="var(--sun)" strokeWidth="1.5">
      {series(2,i=><g key={i} transform={i?'scale(-1 1)':''}>
        {series(5,j=><path className="bus" key={j} pathLength="1" d={`M${20+14*j} ${46-7*j}v-46l56 -28h${98-j*14}`}/>)}
        <circle cx="174" cy="-42" r="4" fill="var(--sun)"/>
@@ -83,7 +83,8 @@ export function Observatory(){
    </g>
    <use href="#antenna" transform="translate(111 453) scale(.4)"/>
    <use href="#antenna" transform="translate(532 479) scale(.25)"/>
-   <path d="M32 523H579M90 529H508M230 535H455" strokeWidth="2"/>
+   <path d="M66 523H579L553 533H104Z" fill="var(--bg)" strokeWidth="2"/>
+   <path d="M104 533H553M160 540H473M230 546H424" strokeWidth="2" opacity=".6"/>
    <path d="M470 98h30m-15 -15v30M59 179h14m-7-7v14M104 352h20m-10-10v20" strokeWidth="2"/>
  </svg>
 }

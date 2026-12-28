@@ -9,15 +9,15 @@ export const contacts=[
 type Entry={title:string,detail:string,href?:string}
 type Section={heading:string,entries:Entry[],compact?:boolean}
 export const sections:Section[]=[
+ {heading:'Projects',entries:[...projects].sort((a,b)=>a.resumeOrder-b.resumeOrder).map(project=>({
+   title:project.name+' — '+project.stack,detail:project.description,
+   href:profile.github+'/'+project.slug
+ }))},
  ...records.map(group=>({
    heading:group.category,
    entries:group.entries.map(({title,year,detail})=>({
      title:year?`${title} (${year})`:title,detail
    }))
  })),
- {heading:'Projects',entries:projects.map(project=>({
-   title:project.name+' — '+project.stack,detail:project.description,
-   href:profile.github+'/'+project.slug
- }))},
  {heading:'Technical skills',compact:true,entries:about.skills.map(([title,detail])=>({title,detail}))}
 ].filter(section=>section.entries.length)

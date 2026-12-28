@@ -8,7 +8,35 @@
 }
 #records h2{margin:0;font:italic clamp(58px,7vw,120px)/1 'Times New Roman',serif;letter-spacing:-.06em}
 .transit{display:block;width:min(76%,320px);margin-top:24px}
-.record-group{display:grid;grid-template-columns:35% 65%;border-bottom:1px solid var(--line)}
+.record-group{display:grid;grid-template-columns:31% 69%;border-bottom:1px solid var(--line);position:relative}
+.record-group h3{display:flex;align-items:center;align-self:start;gap:9px}
+.record-group h3 i{width:8px;height:8px;border:1px solid;border-radius:50%;transition:box-shadow .3s}
+.record-group:nth-child(2) h3 i{rotate:45deg;border-radius:0;background:currentColor}
+.record-group:focus-visible{outline:1px dashed var(--sun);outline-offset:5px}
+.record-group:is(:hover,:focus-visible,:active) h3 i{box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--sun)}
+.record-group:after{content:'';position:absolute;bottom:-1px;inset-inline:0;height:1px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .38s ease-out}
+.record-group:is(:hover,:focus-visible,:active):after{transform:scaleX(1)}
+.outer-orbit{transform:rotate(-40deg)}
+.inner-orbit{transform:translate(85px,27.2px)}
+.archive-marker .halo{opacity:0;transition:opacity .28s}
+#records:has(.record-group:first-child:is(:hover,:focus-visible,:active)) .marker-0,
+#records:has(.record-group:nth-child(2):is(:hover,:focus-visible,:active)) .marker-1{color:var(--sun)}
+#records:has(.record-group:first-child:is(:hover,:focus-visible,:active)) .marker-0 .halo,
+#records:has(.record-group:nth-child(2):is(:hover,:focus-visible,:active)) .marker-1 .halo{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .outer-orbit{animation:archiveTurn 58s linear infinite var(--idle)}
+ .inner-orbit{animation:archiveSweep 24s ease-in-out -17s infinite alternate var(--idle)}
+ #records:has(.record-group:first-child:is(:hover,:focus-visible,:active)) .outer-orbit,
+ #records:has(.record-group:nth-child(2):is(:hover,:focus-visible,:active)) .inner-orbit{animation-play-state:paused}
+ @keyframes archiveTurn{to{transform:rotate(320deg)}}
+ @keyframes archiveSweep{
+   from{transform:translate(-122px,17.4px);animation-timing-function:linear}
+   25%{transform:translate(-61px,30.7px);animation-timing-function:linear}
+   50%{transform:translate(0,34px);animation-timing-function:linear}
+   75%{transform:translate(61px,30.7px);animation-timing-function:linear}
+   to{transform:translate(122px,17.4px)}
+ }
+}
 .record-group+.record-group,.record-group article+article{padding-top:28px}
 .record-group h3,.record-group time{margin:0;font:12px/1.5 'Courier New',monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--sun)}
 .record-group h4{margin:0;font:italic clamp(26px,2.6vw,46px)/1.12 'Times New Roman',serif;letter-spacing:-.035em}
@@ -25,7 +53,6 @@
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
    .transit-arc{stroke-dasharray:1;animation:traceTransit linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-   .record-group{animation:imprint linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
  }
 }
 @keyframes traceTransit{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

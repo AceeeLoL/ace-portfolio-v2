@@ -104,7 +104,7 @@ footer i,.figure{display:none}
 
 
 
-main{touch-action:pan-y pinch-zoom}
+main{touch-action:pan-y pinch-zoom;overflow-x:clip}
 .terrain{mask-image:linear-gradient(black 80%,transparent)}
 .ledge{--plate-art:url(../public/ledge.webp)}
 .ridge-ink{position:absolute;inset:0;background:var(--plate-art) center/100% 100% no-repeat}

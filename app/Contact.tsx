@@ -48,7 +48,7 @@ export default function Contact(){
      <div className="shore"/>
    </div>
    <div className="contact-copy">
-     <div className="status">{profile.availability}</div>
+     <div className="status">{profile.contactPrompt}</div>
      <h2 id="contact-title">Get in touch<span>.</span></h2>
      <ContactLinks/>
      <Signature/>

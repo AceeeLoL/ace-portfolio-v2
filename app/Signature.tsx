@@ -1,10 +1,32 @@
+import {profile} from './content'
+
+// Original pen paths. Separate lifts keep the dots and crossbar in writing order.
+const words=[
+ {
+   line:'M12 46 C-3 14 78 -4 64 20 C54 38 25 72 12 77 C-1 82 8 67 24 66 C43 65 53 82 72 72 C81 67 84 56 82 55 C77 55 66 77 75 74 C83 72 91 58 94 54 C90 63 82 80 99 66 L114 54 C107 65 98 79 115 68 L130 56 C139 48 148 56 140 60 C138 49 118 65 122 72 C125 78 140 60 145 54 C137 71 122 110 105 105 C91 98 151 70 167 53 C160 63 150 81 182 61 M118 44 l3 -4 M170 42 l3 -4',
+   ink:'M64 17Q68 27 18 75Q52 46 64 17 M94 54Q76 79 91 72Q86 72 94 54 M145 54Q120 103 103 104Q125 110 145 54'
+ },
+ {
+   line:'M169 80 C191 56 224 15 237 12 C245 10 213 75 230 73 L250 57 C253 48 240 53 237 63 C233 79 264 60 268 54 C270 48 260 54 257 61 C250 78 285 59 294 48 M180 60 Q208 50 241 48',
+   ink:'M238 12 C239 19 208 88 233 73 C219 75 247 9 238 12 M249 52 Q229 66 241 70 Q236 63 249 52'
+ },
+ {
+   line:'M282 38 C268 18 341 -5 331 16 C323 33 290 63 277 70 C265 77 273 63 286 61 C307 57 323 83 347 61 C357 51 351 45 343 51 C331 59 334 73 348 62 C357 55 349 49 359 52 Q368 56 376 46 C370 50 370 56 372 60 Q373 69 359 66 Q365 63 382 57 C390 45 402 51 398 54 C395 48 383 55 382 63 C380 74 399 55 403 49 C396 63 390 77 435 49',
+   ink:'M332 12 C333 22 287 65 278 69 C297 61 340 17 332 12 M343 51 Q325 67 341 66 Q332 65 343 51 M375 47 Q368 52 371 61 Q373 67 361 66 Q379 70 373 55Z M403 49 Q386 69 403 65 Q394 65 403 49'
+ }
+]
+
 export default function Signature(){
- return <svg className="signature-name" viewBox="0 0 400 110" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Luigi Ace Losa">
-   <g transform="translate(9 3) skewX(-12)">
-     <path pathLength="1" d="M12 48C0 8 74 -2 51 35C41 50 6 68 16 75C33 87 49 5 48 16C48 35 33 63 16 70C33 62 58 88 83 74M61 47Q46 87 78 48Q67 78 90 48Q78 76 102 54M91 38l2 -3M119 52C109 34 88 79 107 65L122 48C121 90 99 110 93 97C87 84 123 74 135 47Q124 78 149 52M137 36l2 -3"/>
-     <path pathLength="1" d="M142 76C164 50 184 11 193 11C202 11 173 95 205 67M148 59Q183 46 212 48M227 51C227 39 206 52 207 63Q210 76 238 53C253 38 225 47 230 62Q234 73 256 52"/>
-     <path pathLength="1" d="M254 41C251 8 311 0 293 32C280 50 254 61 260 70C271 83 291 18 289 16Q282 56 258 72C282 62 299 87 325 72M315 50C307 34 286 72 303 67C321 60 309 39 306 50Q309 61 332 45C314 58 346 62 317 69Q332 67 346 54M366 51C358 37 336 65 346 67Q354 69 368 47Q354 82 392 48"/>
-     <path pathLength="1" d="M140 95Q236 75 369 81" stroke="var(--sun)" strokeWidth="1.6"/>
-   </g>
+ return <svg className="signature-name" viewBox="0 0 445 112" role="img" aria-label={profile.name} fill="currentColor">
+   {words.map(({line,ink},i)=><g key={i}>
+     <mask id={'pen-'+i} maskUnits="userSpaceOnUse" x="0" y="0" width="445" height="112">
+       <path className={'pen pen-'+i} d={line} pathLength="1" stroke="white" strokeWidth="12" fill="none" strokeLinecap="round"/>
+     </mask>
+     <g mask={'url(#pen-'+i+')'}>
+       <path d={line} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"/>
+       <path d={ink}/>
+     </g>
+   </g>)}
+   <path className="pen pen-finish" pathLength="1" d="M221 94 Q277 91 408 73 Q367 75 278 85 Q239 89 221 94" fill="var(--sun)"/>
  </svg>
 }

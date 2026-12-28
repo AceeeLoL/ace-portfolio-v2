@@ -2,33 +2,23 @@
  .hero .terrain{--plate-art:url(../public/range-mobile.webp)}
  .hero .ledge{--plate-art:url(../public/ledge-mobile.webp)}
 }
-.processor{display:block;width:min(87%,390px);margin-top:24px}
 .chip-lid{transform:translateY(-48px)}
 #toolkit,#records{view-timeline-name:--plate}
-#toolkit h2{font:italic clamp(46px,5.2vw,94px)/1.02 'Times New Roman',serif;max-width:8ch;margin:0}
 #records .transit{width:min(86%,350px);margin-top:14px}
-#toolkit dl>div,.record-group{position:relative}
-#toolkit dl>div:after,.record-group:after{content:'';position:absolute;bottom:-1px;inset-inline:0;height:1px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .38s ease-out}
-@media(hover:hover){
- #toolkit dl>div:hover:after,.record-group:hover:after{transform:scaleX(1)}
-}
 @media(max-width:760px){
- .tool-plate{display:flex;align-items:center;justify-content:space-between}
- #toolkit h2{font-size:min(11.7vw,62px)}
- .processor,#records .transit{width:46%;margin:0}
+ #records .transit{width:46%;margin:0}
  #records h2{font-size:min(12vw,62px)}
- .skills,.skills dd,#records p{max-width:none}
- .skills{margin-bottom:8svh}
+ #records p{max-width:none}
  #work .entry{grid-template-columns:minmax(0,1fr) 44px}
  #work .entry button{min-height:48px}
  header .theme,header .motion-control{min-height:44px}
 }
 @media(prefers-reduced-motion:no-preference){
  @supports(animation-timeline:view()){
-   .chip-lid,.bus{animation:assemble linear both;animation-timeline:--plate;animation-range:entry 0% entry 96%}
-   .bus{animation-name:wire;stroke-dasharray:1}
-   @keyframes assemble{from{transform:translateY(18px)}to{transform:translateY(-48px)}}
-   @keyframes wire{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+   .chip-lid,.bus{animation:chipAssemble linear both;animation-timeline:--plate;animation-range:entry 0% entry 96%}
+   .bus{animation-name:chipWire;stroke-dasharray:1}
+   @keyframes chipAssemble{from{transform:translateY(18px)}to{transform:translateY(-48px)}}
+   @keyframes chipWire{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
  }
 }
 @media(prefers-reduced-motion:reduce){
@@ -36,7 +26,7 @@
 }
 /* Anchor focus should identify the chapter without framing the entire page. */
 #top:focus,#toolkit:focus,#records:focus,#contact:focus{outline:none}
-#top:focus-visible h1,main>section:focus-visible h2{
+#top:focus-visible h1,main>section:focus-visible h2,.plate-pair>section:focus-visible h2{
  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.13em;text-decoration-color:var(--sun)
 }
 @media(max-aspect-ratio:6/5) and (max-height:730px){

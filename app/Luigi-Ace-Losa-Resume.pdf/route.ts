@@ -52,23 +52,24 @@ export async function GET(){
  }
  print(profile.name,26,bold)
  y-=10
- print(profile.role+' | '+profile.availability,12)
+ for(const line of wrap(profile.role+' | '+profile.availability,12))print(line,12)
+ for(const line of wrap(profile.summary,11))print(line,11)
  y-=3
  for(const contact of contacts)print(contact.text,11,regular,contact.href)
  for(const section of sections){
    section.entries.forEach(({title,detail,href},index)=>{
      const titles=section.compact?[]:wrap(title,12,bold)
      const lines=wrap(section.compact?title+' - '+detail:detail)
-     reserve((index===0?46:0)+18*titles.length+18*lines.length)
+     reserve((index===0?41:0)+18*titles.length+18*lines.length)
      if(index===0){
-       y-=17
+       y-=13
        print(section.heading.toUpperCase(),12,bold)
        page.drawLine({start:{x:margin,y},end:{x:width-margin,y},thickness:.6,color:rgb(.54,.54,.54)})
-       y-=10
+       y-=8
      }
      for(const line of titles)print(line,12,bold,href)
      for(const line of lines)print(line)
-     y-=section.compact?4:10
+     y-=section.compact?3:7
    })
  }
  return new Response(new Uint8Array(await doc.save()),{headers:{

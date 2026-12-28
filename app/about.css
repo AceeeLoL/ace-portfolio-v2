@@ -11,13 +11,17 @@
 .about-sun{position:relative;width:60%;aspect-ratio:1;color:var(--ink)}
 .signature .about-sun:after{animation-play-state:var(--idle)}
 .signature figcaption{margin-top:22px;font-size:11px}
-.skills{margin:0 var(--gutter) 12svh;display:grid;grid-template-columns:39% 61%;border-top:1px solid var(--line);padding-top:36px}
-.skills h2{font-size:clamp(28px,3vw,55px)}
+.skills{margin:0 var(--gutter);display:grid;grid-template-columns:39% 61%;border-top:1px solid var(--line);padding:clamp(28px,4vw,68px) 0}
+.tool-plate{width:fit-content;display:grid;align-content:center;gap:16px}
+.tool-plate [data-field]{width:clamp(155px,16vw,234px)}
+.processor{display:block;width:100%}
+.skills h2{font:italic clamp(48px,5.2vw,86px)/1 'Times New Roman',serif;letter-spacing:-.06em;margin:0}
 .skills dl,.skills dd{margin:0}
-.skills dl>div{display:grid;grid-template-columns:35% 65%;align-items:baseline;border-bottom:1px solid var(--line);padding:20px 0}
-.skills dl>div:first-child{padding-top:0}
-.skills dd{line-height:1.55;max-width:44ch}
-.skills dt{color:var(--sun)}
+.skills dl{display:grid;grid-template-rows:repeat(3,1fr)}
+.skills dl>div{display:grid;align-content:center;gap:7px;padding:16px 0}
+.skills dl>div+div{border-top:1px solid var(--line)}
+.skills dd{font-size:clamp(18px,1.9vw,32px);letter-spacing:-.035em;line-height:1.25}
+.skills dt{color:var(--sun);font-size:11px;font-weight:bold}
 @media(max-width:760px){
  .biography,.skills{display:flex;flex-direction:column;gap:32px}
  .biography{flex-direction:column-reverse;justify-content:center;padding-top:calc(var(--nav-height) + 3svh)}
@@ -26,18 +30,19 @@
  .signature figcaption{margin-top:12px}
  .bio-copy{width:100%}
  .bio-copy h2{font-size:15vw;margin:10px 0 18px}
- .skills dl>div{display:block}
- .skills dd{margin-top:6px}
+ .skills{gap:6px}
+ .tool-plate{display:flex;width:100%;align-items:center;justify-content:space-between}
+ .tool-plate [data-field]{width:min(34%,145px)}
+ .skills dd{font-size:clamp(16px,4.8vw,22px)}
 }
 @media(prefers-reduced-motion:no-preference){
  main:is([data-imprint],[data-transfer]) .about-sun{transform:var(--position);opacity:var(--sun-strength)}
  main[data-transfer] .about-sun:before{opacity:var(--ring-strength)}
  main[data-transfer] .about-sun:after{opacity:calc(.55 * var(--ring-strength))}
  main:is([data-imprint],[data-transfer]) :is(.bio-copy,.signature figcaption){opacity:var(--bio);transform:translateY(calc((1 - var(--bio))*35px))}
- @supports(animation-timeline:view()){
-  .skills dl>div{animation:imprint linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
- }
 }
 @media(prefers-reduced-motion:reduce){
  .signature .about-sun:after{animation:none}
 }
+.bio-copy a{color:inherit;text-decoration-color:var(--sun);text-underline-offset:.2em}
+.bio-copy a:hover,.bio-copy a:focus-visible{color:var(--sun)}
