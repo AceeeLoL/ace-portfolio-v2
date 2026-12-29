@@ -35,6 +35,8 @@ nav{display:flex;align-items:center;gap:3vw;margin-left:auto;margin-right:3vw}
 .status{display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .status:before{content:'';width:8px;height:8px;background:var(--sun);border-radius:50%}
 h1,h2{font-size:clamp(32px,3.6vw,70px);letter-spacing:-.06em;line-height:1}
+.hero h1{font:italic clamp(40px,min(5.6vw,8svh),104px)/1 'Times New Roman',serif;letter-spacing:-.055em}
+.hero section p{text-wrap:balance}
 p{font-size:clamp(16px,1.35vw,23px);margin:10px 0 0;line-height:1.45}
 .actions{display:flex;gap:26px;margin-top:24px}
 .actions a{background:var(--sun);color:var(--bg);padding:12px 19px}

@@ -6,6 +6,22 @@ import './work.css'
 
 const sequence=(n:number)=>Array.from({length:n},(_,i)=>i)
 
+function Board(){
+ return <g transform="translate(25 16)" stroke="none">
+  <rect x="-2" y="-2" width="60" height="60" fill="url(#board-grid)"/>
+  <path d="M8 12h8M40 44h8M28 24v8" stroke="currentColor" strokeWidth="3" opacity=".55"/>
+  {['a','b'].map(player=><g key={player} transform={player==='b'?'translate(56 56) rotate(180)':undefined} color={player==='a'?'var(--sun)':'inherit'} fill="currentColor">
+   <g opacity=".65">
+    <path d="M0 28H8V20H16" stroke="currentColor" fill="none" strokeWidth="3"/>
+    <rect className={'player player-'+player} x="8" y="18.5" width="8" height="3"/>
+   </g>
+   <g className={'player player-'+player}>
+    <rect x="13" y="17" width="6" height="6"/>
+   </g>
+  </g>)}
+ </g>
+}
+
 function Terminal({right=false}){
  return <g transform={right?'translate(640) scale(-1 1)':undefined}>
   <g transform="matrix(1 .44 0 1 62 199)" stroke="currentColor" strokeWidth="1.3" fill="var(--bg)">
@@ -18,11 +34,9 @@ function Terminal({right=false}){
    <g className="bezel">
    <rect width="106" height="104" rx="4" fill="var(--ink)"/>
    <rect x="7" y="7" width="92" height="74" rx="7"/>
-   <rect x="11" y="11" width="84" height="66" rx="10" fill="url(#etch)" opacity=".45"/>
+   <rect x="11" y="11" width="84" height="66" rx="10" fill="url(#etch)" opacity=".16"/>
    <g className="prompt"><g transform={right?"translate(106) scale(-1 1)":undefined}>
-    <path d="M21 27l8 6 -8 6" stroke="var(--sun)" strokeWidth="4" fill="none"/>
-    <text className={right?"command reply":"command"} x="35" y="39" fontFamily="monospace" fontSize="17" fill="var(--sun)" stroke="none">{right?"recv":"send"}</text>
-    <path className="caret" d="M20 59h11" strokeWidth="3" stroke="var(--sun)"/>
+    <Board/>
    </g></g>
    <path d="M16 91h51" stroke="var(--bg)" strokeWidth="3"/>
    <circle cx="90" cy="92" r="4" fill="var(--sun)" stroke="var(--bg)"/>
@@ -40,6 +54,9 @@ function Terminal({right=false}){
 function Network(){
  return <svg className="network" viewBox="0 0 640 490" role="img" aria-label="Two player terminals exchange moves through a central TCP server">
  <defs>
+  <pattern id="board-grid" width="4" height="4" patternUnits="userSpaceOnUse" x="-2" y="-2">
+   <circle cx="2" cy="2" r=".8" fill="currentColor" opacity=".6"/>
+  </pattern>
   <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H4" stroke="currentColor" strokeWidth="1.1"/></pattern>
  </defs>
  <g className="blueprint" stroke="currentColor" fill="none">
@@ -53,7 +70,10 @@ function Network(){
  <path className="branch" pathLength="1" d="M497 310L398 358 320 320"/>
  <path className="trunk" pathLength="1" d="M320 320V216"/>
  <g className="online">
- <path className="signal" d="M143 310L242 358 320 320V216M497 310L398 358 320 320" stroke="var(--ink)" strokeWidth="4" strokeDasharray="12 80"/>
+ {['a','b'].map(client=><g key={client} transform={client==='b'?'translate(640) scale(-1 1)':undefined}>
+   <path className={'packet send-'+client} d="M202 338.6L242 358 320 320V251" pathLength="1"/>
+   <path className="packet broadcast" d="M320 251V320L242 358 202 338.6" pathLength="1"/>
+ </g>)}
  </g>
  </g>
  <g className="server-stack">

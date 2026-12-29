@@ -22,6 +22,12 @@ Use acelosa.dev as the browser title across the site. The tab icon is the vermil
 
 Use large italic serif type for editorial headings, a readable sans serif for prose and compact monospace for navigation, captions and instrument labels. Keep captions subordinate to the artwork. Use fine rules and aligned columns to connect sections. Avoid generic card grids.
 
+Set the hero name in italic serif. Pair upright “Selected” with italic “Work” above bold sans-serif project names. Use upright serif for individual record titles. Keep Toolkit and Records aligned with matching vertical spacing.
+
+On desktop, place the processor on the left and the orbital chart on the right. Shrink the core as it crosses diagonally through the space between the skill list and archive entries. Keep the text stationary and unobstructed.
+
+Carry the 48 engraved dial marks and four compass points from the processor into the planet. Let the dial tilt upright and the traces unfold into rings before the chart labels appear. Use the same bezel for the traveling core and the finished planet.
+
 Use the existing variables in [app/style.css](app/style.css). Reserve the accent for the sun, current selection and meaningful interaction cues.
 
 | Token | Midnight | Paper |
@@ -60,6 +66,7 @@ Offer the web résumé and direct PDF download at Records. Keep the web version 
 - **Hero to About.** Carry the disc into About with continuous position, texture and scale. Keep the eclipse state shared. Use the actual artwork bounds as endpoints. On desktop the disc stays in the right column. On phones it moves toward the centered composition.
 - **About to Gridlock.** Flatten the disc into the server face, separate the plates and resolve the network. Aim directly at the measured server center. Avoid fixed horizontal waypoints or a sideways detour. Preserve enough reading time for the biography on short screens.
 - **Project index.** Assemble Gridlock’s terminals and network lines, blend the two Image Composite exposures, then turn the engraved Spoti-Scrape vinyl and animate its waveform. Keep the current row, counter and artwork synchronized. Preserve natural scrolling in both directions.
+- **Image Composite.** Keep the planet registered to its outline. Cycle through a boundary trace, grayscale lightness band and paired ink samples. These illustrate analysis methods without claiming measured values. Clear the scan during manual blending and hide it for reduced motion.
 - **At rest.** Use subtle star drift, orbital motion and small project-specific details. Pause ambient loops offscreen, in background tabs and during scroll transitions. Honor the pause control. Keep the site silent.
 
 Use [SolarTransfer](app/SolarTransfer.tsx) for scene handoffs, [WorkIndex](app/WorkIndex.tsx) for project morphs and [MotionControl](app/MotionControl.tsx) for ambient playback. Favor transforms and opacity. Avoid scroll hijacking, mandatory snapping and continuous work on hidden scenes.

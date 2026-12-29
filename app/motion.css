@@ -8,7 +8,7 @@ html:not([data-paused]):not([data-menu-open]):not([data-background]):not([data-s
  .motion-control svg{width:13px}
 }
 @media(max-width:340px){header nav{gap:7px}.motion-control{min-width:28px}}
-.hero .orbit:after,.network .signal{animation-play-state:var(--idle)}
+.hero .orbit:after{animation-play-state:var(--idle)}
 .sky:before{content:'';position:absolute;inset:-3%;background:url(../public/stars.svg) center/cover;transform:rotate(180deg);opacity:.2;animation:starlight 19s ease-in-out infinite alternate var(--idle)}
 .meteor{position:absolute;top:12%;left:49%;height:1px;width:clamp(45px,7vw,110px);background:linear-gradient(90deg,currentColor,transparent);opacity:0;animation:meteor 26s linear 6s infinite var(--idle)}
 .orbit span:before{animation:solar 28s linear infinite var(--idle)}
@@ -17,11 +17,6 @@ html:not([data-paused]):not([data-menu-open]):not([data-background]):not([data-s
 @keyframes solar{to{background-position:0 24px,240px 0}}
 
 /* Each new layer animates inside the assembled component. */
-.command{animation:typing 7s steps(4,end) infinite var(--idle)}
-.command.reply{animation-delay:-5.4s}
-.caret{animation:blink 1.55s ease-in-out infinite var(--idle)}
-@keyframes typing{0%,10%{clip-path:inset(0 100% 0 0)}24%,88%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
-@keyframes blink{50%{opacity:.22}}
 .revolve{animation:turn 42s linear infinite var(--idle)}
 .frequency{transform-origin:320px 468px;animation:levels 2.9s ease-in-out infinite alternate var(--idle)}
 @keyframes turn{to{transform:rotate(1turn)}}
@@ -29,13 +24,11 @@ html:not([data-paused]):not([data-menu-open]):not([data-background]):not([data-s
 
 .exposure .negative:before{transition:opacity .25s}
 .exposure .lake:before{opacity:clamp(0,calc(2 - 2 * var(--mix,.5)),1)}
-.exposure .planet:before{opacity:clamp(0,calc(2 * var(--mix,.5)),1);animation:orbitFloat 12s ease-in-out infinite alternate var(--idle)}
-.exposure:has(input:is(:hover,:focus)) .planet:before{animation-play-state:paused}
+.exposure .planet:before{opacity:clamp(0,calc(2 * var(--mix,.5)),1)}
 .exposure .balance i{translate:0}
 .exposure .balance i:after{translate:var(--shift,0%);transition:translate .2s}
 .exposure input{position:absolute;inset:5% 8% 3%;width:84%;height:92%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .exposure:has(input:focus-visible) .alignment{outline:2px solid var(--sun);outline-offset:7px}
-@keyframes orbitFloat{from{transform:translateY(.6%)}to{transform:translateY(-1.4%)}}
 
 /* Provide the same response to focus and hover. */
 header nav :is(a,button),.actions button,.project-copy a{position:relative}

@@ -1,5 +1,9 @@
 .skills dl>div{position:relative}
-.skills dt{width:fit-content}
+.skills dt{width:fit-content;transition:color .22s}
+.skills dl>div:is(:hover,:focus-within,:active) dt{color:var(--sun)}
+.skills:has(dl>div:first-child:is(:hover,:focus-within,:active)) .chip-traces circle:first-of-type,
+.skills:has(dl>div:nth-child(2):is(:hover,:focus-within,:active)) .chip-traces circle:nth-of-type(2),
+.skills:has(dl>div:nth-child(3):is(:hover,:focus-within,:active)) .chip-traces circle:nth-of-type(3){fill:var(--sun);stroke-width:3}
 .skills dt:focus-visible{outline:1px solid var(--sun);outline-offset:4px}
 .circuit{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;visibility:hidden}
 .skills[data-wired] .circuit{visibility:visible}

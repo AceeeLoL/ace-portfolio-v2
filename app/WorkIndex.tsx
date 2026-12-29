@@ -120,7 +120,7 @@ export default function WorkIndex({children}:{children:ReactNode}){
    <div className="anchors">{projects.map(({id},i)=><div key={id} className="work-anchor" id={id} style={{top:100*i/(projects.length-1)+'%'}}/>)}</div>
    <div className="work-panel">
      <div className="chapter">
-       <h2 id="work-title">Selected Work</h2>
+       <h2 id="work-title">Selected <i>Work</i></h2>
        <div className="track" aria-hidden="true"><i/></div>
        <span>{number(current)} / {number(projects.length-1)}</span>
      </div>

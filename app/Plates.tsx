@@ -14,6 +14,12 @@ export function Processor(){
      </g>
    </defs>
    <path d="M-185 0H185M0 -142V142M-122 -85V94M122 -85V94" strokeDasharray="2 5" opacity=".48"/>
+   <g opacity=".55" strokeWidth=".9">
+     <path d="M-122 -96v-20M122 -96v-20M-122 -110H122M-127 -105l10 -10M117 -105l10 -10"/>
+     <path d="M-122 -107v-5H122v5" strokeDasharray="1 5" strokeWidth="5"/>
+     <path d="M-148 8v66m-7 -66h18m-18 66h18M-152 12l8 -8m-8 74l8 -8"/>
+     <path d="M-145 14v56" strokeWidth="6" strokeDasharray="1 5"/>
+   </g>
    <g className="chip-base" transform="translate(0 53)">
      <use href="#chip-slab"/>
      {[-1,1].map(side=><g key={side} transform={`scale(${side} 1)`}>{series(15,i=><g key={i} transform={'translate('+(i*7+8)+' '+(66-i*3.33)+')'}>
@@ -23,7 +29,7 @@ export function Processor(){
    <g className="chip-traces" stroke="var(--sun)" strokeWidth="1.5">
      {series(2,i=><g key={i} transform={i?'scale(-1 1)':''}>
        {series(5,j=><path className="bus" key={j} pathLength="1" d={`M${20+14*j} ${46-7*j}v-46l56 -28h${98-j*14}`}/>)}
-       <circle cx="174" cy="-42" r="4" fill="var(--sun)"/>
+       {(i?[28,42,56]:[56,42,28]).map(y=><circle key={y} cx="174" cy={-y} r="3.5" fill="var(--bg)"/>)}
      </g>)}
    </g>
    <g className="chip-lid">
@@ -33,8 +39,20 @@ export function Processor(){
          {series(11,j=><path key={j} d={`M${j*7-35} -56v13`} strokeWidth="3"/>)}
        </g>)}
        <rect x="-40" y="-40" width="80" height="80" fill="var(--sun)" stroke="none"/>
-       {series(4,i=><path key={i} transform={'rotate('+i*90+')'} d="M-36 -36h70v14H-14v34h-22Z" stroke="var(--bg)" strokeWidth="2"/>)}
-       <circle r="10" fill="var(--bg)" stroke="none"/>
+       <g stroke="var(--bg)" strokeWidth="1.6">
+         <circle r="36"/>
+         <circle r="32" pathLength="48" strokeDasharray=".32 .68" strokeWidth="4"/>
+         <circle r="27"/>
+         {series(4,i=><g key={i} transform={`rotate(${45+i*90})`}>
+           <path d="M-10 -40L0 -50 10 -40M0 -44V-25"/>
+           <path d="M-3 -31L0 -24 3 -31Z" fill="var(--bg)" stroke="none"/>
+         </g>)}
+         <circle r="18" fill="var(--bg)"/>
+         <g stroke="var(--sun)" strokeWidth="1.2">
+           <ellipse rx="7" ry="16"/><ellipse rx="13" ry="16"/>
+           <path d="M-16 0H16"/>
+         </g>
+       </g>
      </g>
    </g>
    <path d="M-182 -106h12m-6 -6v12M170 104h12m-6 -6v12"/>

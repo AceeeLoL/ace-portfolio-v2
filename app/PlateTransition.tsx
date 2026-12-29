@@ -36,6 +36,10 @@ export default function PlateTransition({children}:{children:ReactNode}){
        </pattern>
      </defs>
      <path className="flying-core" fill="url(#core-hatch)"/>
+     <use className="flight-dial" href="#orbital-bezel" stroke="currentColor"/>
+     <g className="flight-meridians" stroke="var(--bg)" strokeWidth="1.5">
+       {[10,26,42,56,63].map(r=><ellipse key={r} rx={r} ry="63"/>)}
+     </g>
      <g className="flying-traces">
        {[0,1,2].map(i=><path key={i} strokeWidth={i===0?1.8:1} opacity={1-i*.3}/>)}
      </g>
