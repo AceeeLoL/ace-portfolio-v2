@@ -4,7 +4,7 @@ import {profile} from './content'
 import {pageMetadata,person} from './seo'
 export const metadata={
  ...pageMetadata('/',profile.name+' | '+profile.focus,
-   `I’m ${profile.name}, a computer science student in Naga City seeking a data engineering internship. I work with Spotify data, image datasets and networked games.`),
+   `I’m ${profile.name}, a computer science student in Naga City seeking a software engineering internship. I work with Spotify data, image datasets and networked games.`),
  title:'acelosa.dev',
  authors:[{name:profile.name}],
 }

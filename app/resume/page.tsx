@@ -5,7 +5,7 @@ import './resume.css'
 import {pageMetadata} from '../seo'
 export const metadata={
  ...pageMetadata('/resume/',profile.name+' | Résumé',
-   `${profile.name} is seeking a data engineering internship. Read about Python and SQL coursework, Spotify API data collection and software projects, or download the PDF.`),
+   `${profile.name} is seeking a software engineering internship. Read about Python and SQL coursework, Spotify API data collection and software projects, or download the PDF.`),
  title:profile.name+' — Résumé | acelosa.dev'
 }
 

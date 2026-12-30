@@ -1,11 +1,11 @@
-:root{--bg:#101010;--ink:#efe6d5;--sun:#ff5c28;--line:#efe6d54d}
-[data-theme=light]{--bg:#f0e5d0;--ink:#171614;--sun:#c64116;--line:#17161455}
+:root{--bg:#101010;--ink:#efe6d5;--sun:#ff5c28;--accent-text:var(--sun);--line:#efe6d54d}
+[data-theme=light]{--bg:#f0e5d0;--ink:#171614;--sun:#c64116;--accent-text:#ae3510;--line:#17161455}
 *{box-sizing:border-box}
 body,h1,h2,p{margin:0}
 body,dialog{background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
 button,nav a,.actions a,footer,.status,.register{font:600 12px 'Courier New',monospace;letter-spacing:.065em;text-transform:uppercase}
 button{color:inherit;cursor:pointer;border:none;background:none;padding:12px 0}
-button:hover,a:hover{color:var(--sun)}
+button:hover,a:hover{color:var(--accent-text)}
  .hero{height:100svh;min-height:660px;position:relative;overflow:hidden;isolation:isolate;--edge:4.5vw}
 .hero:after,.sky,.scene,.terrain{position:absolute;inset:0;pointer-events:none}
 .hero:after{content:'';background:url(../public/grain.png);opacity:.085;z-index:3}
@@ -29,8 +29,8 @@ nav{display:flex;align-items:center;gap:3vw;margin-left:auto;margin-right:3vw}
 :is(.orbit,.solar-toggle) span:after{content:'';background:var(--bg);transform:translate(-101%,-28%);transition:transform 1.2s ease}
 
 :is(.orbit,.solar-toggle)[aria-pressed=true] span:after{transform:translate(-5%,-6%)}
-.terrain{top:4%;left:-2%;right:-2%;--plate-art:url(../public/range.webp);filter:sepia(.48) brightness(1.08)}
-[data-theme=light] .terrain{filter:invert(1) sepia(.45) brightness(.94)}
+.terrain{top:4%;left:-2%;right:-2%;--plate-art:url(../public/range.webp)}
+[data-theme=light] .ridge-ink{filter:invert(1) sepia(.45) brightness(.94)}
 .hero section{position:absolute;left:var(--edge);bottom:14%}
 .status{display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .status:before{content:'';width:8px;height:8px;background:var(--sun);border-radius:50%}
@@ -39,7 +39,7 @@ h1,h2{font-size:clamp(32px,3.6vw,70px);letter-spacing:-.06em;line-height:1}
 .hero section p{text-wrap:balance}
 p{font-size:clamp(16px,1.35vw,23px);margin:10px 0 0;line-height:1.45}
 .actions{display:flex;gap:26px;margin-top:24px}
-.actions a{background:var(--sun);color:var(--bg);padding:12px 19px}
+.actions a{background:var(--accent-text);color:var(--bg);padding:12px 19px}
 .actions a:hover{background:var(--ink)}
 b{font-size:17px;margin-left:15px}
 footer{bottom:0;height:8%;border-top:1px solid var(--line);font-weight:400;font-size:11px}
@@ -49,6 +49,7 @@ dialog{padding:0;border:1px solid var(--line);width:min(520px,93%)}
 dialog::backdrop{background:#000a}
 dialog article{padding:6%}
 article h2{margin-bottom:26px}
+#contact-dialog-title{font:italic clamp(40px,6vw,62px)/1.04 'Times New Roman',serif}
 .close{float:right;font-size:24px;padding:0}
 dialog a{color:inherit;display:flex;justify-content:space-between;align-items:center;text-decoration:none;border-top:1px solid var(--line);padding:18px 0}
 small{margin-left:auto;margin-right:10px;font:11px monospace}
@@ -60,15 +61,16 @@ small{margin-left:auto;margin-right:10px;font:11px monospace}
 @keyframes registerPlate{0%{opacity:0;transform:scale(.74)}40%{opacity:1}100%{opacity:0;transform:scale(1)}}
 @keyframes drift{to{rotate:-19deg}}
 @keyframes appear{from{opacity:0;translate:0 10px}}
-@keyframes engrave{from{clip-path:inset(100% 0 0);opacity:.12;translate:0 3%}to{clip-path:inset(0);opacity:1;translate:0 0}}
-@keyframes rise{from{scale:.68;opacity:0;transform:translateY(36%)}to{scale:1;opacity:1;transform:translateY(0)}}
+@keyframes engrave{from{transform:translate3d(0,100%,0);opacity:.12}to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes engravePlate{from{transform:translate3d(0,-97%,0)}to{transform:translate3d(0,0,0)}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,36%,0) scale(.68)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @keyframes registerOrbit{from{opacity:0;transform:rotate(-15deg) scale(.84)}}
 .printing .hero .orbit{animation:rise 1.28s .08s cubic-bezier(.22,.75,.25,1) both}
 .printing .hero .orbit:before,.printing .hero .orbit:after{animation:registerOrbit 1.2s .22s cubic-bezier(.22,.75,.25,1) both}
-.printing .terrain{animation:engrave 1.24s .26s cubic-bezier(.28,.68,.24,1) both}
-.printing .ledge{animation-delay:.48s}
-.printing header,.printing .hero footer{animation:appear .6s 1.3s both}
-.printing .hero section{animation:appear .65s 1.43s both}
+.printing .terrain{overflow:hidden;animation:engrave 1.24s .26s cubic-bezier(.28,.68,.24,1) both}
+.printing .terrain .ridge-ink{animation:engravePlate 1.24s .26s cubic-bezier(.28,.68,.24,1) both}
+.printing .ledge,.printing .ledge .ridge-ink{animation-delay:.48s}
+.printing .hero footer{animation:appear .6s 1.3s both}
 @media(max-aspect-ratio:6/5){
 main{--edge:6vw}.hero{--edge:6vw;min-height:730px}
 main{--nav-height:clamp(52px,8svh,76px);--bar-gap:10px}
@@ -101,15 +103,14 @@ footer i,.figure{display:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){animation:daylight .95s cubic-bezier(.48,.02,.21,1) both}
 @supports not (view-transition-name:root){
- body,:is(.orbit,.solar-toggle) span,.actions button,.brand svg,.terrain,.sky{transition:background-color .6s,color .6s,filter .6s}
+ body,:is(.orbit,.solar-toggle) span,.actions button,.brand svg,.ridge-ink,.sky{transition:background-color .6s,color .6s,filter .6s}
 }
 
 
 
 main{touch-action:pan-y pinch-zoom;overflow-x:clip}
-.terrain{mask-image:linear-gradient(black 80%,transparent)}
 .ledge{--plate-art:url(../public/ledge.webp)}
-.ridge-ink{position:absolute;inset:0;background:var(--plate-art) center/100% 100% no-repeat}
+.ridge-ink{position:absolute;inset:0;background:var(--plate-art) center/100% 100% no-repeat;filter:sepia(.48) brightness(1.08);mask-image:linear-gradient(black 80%,transparent)}
 
 .engraving{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(black 64%,transparent 89%);pointer-events:none}
 [data-theme=light] .engraving{filter:invert(1)}
@@ -117,7 +118,7 @@ main{touch-action:pan-y pinch-zoom;overflow-x:clip}
 .printing .engraving{animation:appear .9s .55s both}
 @media(max-aspect-ratio:6/5){
  .scene:after{background:linear-gradient(transparent 55%,var(--bg) 87%)}
- .terrain{mask-image:linear-gradient(black 55%,transparent 90%)}
+ .ridge-ink{mask-image:linear-gradient(black 55%,transparent 90%)}
 }
 
 
@@ -165,21 +166,31 @@ html:not(.printing) .orbit:is(:hover,:focus-visible,:active)~.sun-id{opacity:1;s
 
 main{--gutter:4.5vw}
 .hero{isolation:auto}
-@property --nav-space{syntax:"<length>";inherits:true;initial-value:0px}
-main{--nav-space:var(--nav-height);transition:--nav-space .3s}
-main:has(> header.away):not(:has(> header :focus-visible)){--nav-space:0px}
-header{position:fixed;top:0;z-index:6;transform:translateY(calc(var(--nav-space) - var(--nav-height)));transition:background .25s}
+header{position:fixed;top:0;z-index:6;transition:transform .3s,background .25s}
+header.away:not(:has(:focus-visible)){transform:translateY(-100%)}
 header.raised{background:var(--bg);box-shadow:0 0 0 5vw var(--bg);clip-path:inset(0 -6vw)}
 
 nav a,.actions a{color:inherit;text-decoration:none}
-nav a:hover{color:var(--sun)}
+nav a:hover{color:var(--accent-text)}
 .actions a{display:flex;align-items:center}
 .actions a{color:var(--bg)}
 .actions a:hover{color:var(--bg)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-aspect-ratio:6/5){main{--gutter:6vw}}
-
-
-
-
-
+@media(min-aspect-ratio:6/5) and (max-height:659px){
+ main .hero{min-height:320px}
+ .hero .scene{top:var(--nav-height);height:auto;--disc:min(24vw,36svh);--sun-y:30%}
+ .hero .scene:after{background:radial-gradient(ellipse 72% 80% at 8% 67%,var(--bg) 36%,transparent 84%)}
+ .hero .status{font-size:clamp(10px,1.8vw,12px)}
+ .hero section{bottom:9%}
+ .hero .status{margin-bottom:6px}
+ .hero .actions{margin-top:8px}
+ .hero footer{height:8%}
+ .printing .skip{bottom:0}
+}
+@media(min-aspect-ratio:6/5) and (max-width:539px){
+ .hero section{max-width:56vw}
+ .hero .actions{gap:12px;white-space:nowrap}
+ .hero .actions a{padding-inline:10px}
+ .hero footer i,.hero .figure{display:none}
+}

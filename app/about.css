@@ -2,7 +2,7 @@
 #about:before{content:'';position:absolute;inset:0;pointer-events:none;background:url(../public/grain.png);opacity:.085;z-index:2}
 .biography{display:grid;grid-template-columns:49% 49%;gap:2%;align-items:center;min-height:100svh;padding:calc(var(--nav-height) + 6svh) 0 8svh}
 .bio-copy .kicker,.signature figcaption,.skills dt{font:12px/1.4 'Courier New',monospace;letter-spacing:.065em;text-transform:uppercase}
-.bio-copy .kicker,.bio-copy span{color:var(--sun)}
+.bio-copy .kicker,.bio-copy span{color:var(--accent-text)}
 .bio-copy h2{font:italic clamp(58px,8vw,148px)/1.1 'Times New Roman',serif;letter-spacing:-.065em;margin:18px 0 32px}
 .bio-copy p{max-width:43ch;line-height:1.6;margin:0 0 1em;text-wrap:pretty}
 .signature{margin:0;text-align:center}
@@ -44,5 +44,5 @@
 @media(prefers-reduced-motion:reduce){
  .signature .about-sun:after{animation:none}
 }
-.bio-copy a{color:inherit;text-decoration-color:var(--sun);text-underline-offset:.2em}
-.bio-copy a:hover,.bio-copy a:focus-visible{color:var(--sun)}
+.bio-copy a{color:inherit;text-decoration-color:var(--accent-text);text-underline-offset:.2em}
+.bio-copy a:hover,.bio-copy a:focus-visible{color:var(--accent-text)}

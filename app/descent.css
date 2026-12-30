@@ -52,8 +52,5 @@ main{--edge:var(--gutter)}
  main[data-transfer] #work .chapter{opacity:var(--ruler-fade)}
  main[data-transfer] #work .chapter:focus-within{opacity:1}
  .network .server-stack .rack{animation:none}
- @media(max-width:760px){
-  main[data-transfer] #gridlock .project-title{opacity:var(--title-fade);animation:none}
- }
 }
 

@@ -13,19 +13,21 @@ function scrub(value:number){
 
 function stageElements(stage:HTMLElement){
  const bridge=stage.querySelector<SVGSVGElement>('.bridge')!
- return {stage,bridge,layers:stage.querySelectorAll<HTMLElement>('.art-layer'),
+ return {bridge,platter:stage.querySelector<SVGGElement>('.platter')!,
+   playhead:stage.querySelectorAll<SVGElement>('.played-area,.vinyl .needle'),
+   exposure:stage.querySelector<HTMLElement>('.exposure')!,layers:stage.querySelectorAll<HTMLElement>('.art-layer'),
    core:bridge.querySelector('path')!,group:bridge.querySelector('g')!,
    rings:bridge.querySelectorAll('ellipse')}
 }
 
-function morph({stage,bridge,layers,core,group,rings}:ReturnType<typeof stageElements>,value:number){
+function morph({platter,playhead,exposure,bridge,layers,core,group,rings}:ReturnType<typeof stageElements>,value:number){
  const t=value>1?value-1:value
  const bend=Math.sin(t*Math.PI)
  const before=value<=1
  const record=ease(clamp((value-1.42)/.58))
- stage.style.setProperty('--rotation',(record-1)*195+'deg')
- stage.style.setProperty('--playhead',(record-1)*600+'px')
- stage.style.setProperty('--align',(1-clamp(Math.abs(value-1)*2)).toString())
+ platter.style.transform='rotate('+(record-1)*195+'deg)'
+ playhead.forEach(el=>el.style.transform='translateX('+(record-1)*600+'px)')
+ exposure.style.setProperty('--align',(1-clamp(Math.abs(value-1)*2)).toString())
  layers.forEach((layer,i)=>{
    const distance=value-i
    layer.style.opacity=String(1-ease(clamp(Math.abs(distance)*1.65)))
@@ -56,6 +58,7 @@ export default function WorkIndex({children}:{children:ReactNode}){
  const [current,setCurrent]=useState(0)
  useEffect(()=>{
    const work=section.current!,art=stageElements(stage.current!)
+   const track=work.querySelector<HTMLElement>('.track')!
    const panel=work.querySelector<HTMLElement>('.work-panel')!
    const reduced=matchMedia('(prefers-reduced-motion: reduce)')
    let frame=0,timer=0,last=0,value=0,target=-1,manual:number|null=null,progress=0
@@ -66,7 +69,7 @@ export default function WorkIndex({children}:{children:ReactNode}){
      value+=(target-value)*(1-Math.exp(-dt/94))
      if(reduced.matches||Math.abs(value-target)<.001)value=target
      morph(art,value)
-     work.style.setProperty('--progress',String(value/(projects.length-1)))
+     track.style.setProperty('--progress',String(value/(projects.length-1)))
      if(value!==target)frame=requestAnimationFrame(tick)
      else last=0
    }

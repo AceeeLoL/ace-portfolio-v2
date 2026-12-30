@@ -1,6 +1,6 @@
 .resume{width:min(90%,920px);margin:auto;padding-bottom:10vh;line-height:1.55;overflow-wrap:anywhere}
 .resume a{color:inherit;text-decoration-color:var(--sun);text-underline-offset:4px}
-.resume a:hover{color:var(--sun)}
+.resume a:hover{color:var(--accent-text)}
 .resume-bar,.resume address,.resume h2{font:600 13px/1.5 'Courier New',monospace;letter-spacing:.04em}
 .resume-bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);margin-bottom:7vh;text-transform:uppercase}
 .resume-bar a{padding:20px 0}
@@ -8,7 +8,7 @@
 .resume p{max-width:65ch}
 .resume address{display:flex;gap:12px 24px;flex-wrap:wrap;margin:26px 0 40px}
 .resume section{display:grid;grid-template-columns:26% 1fr;border-top:1px solid var(--line);padding:28px 0}
-.resume h2{color:var(--sun);text-transform:uppercase;margin:4px 0 16px}
+.resume h2{color:var(--accent-text);text-transform:uppercase;margin:4px 0 16px}
 .resume h3{font-size:18px;margin:0 0 6px}
 .resume article+article{margin-top:22px}
 .resume p+p{margin-top:10px}

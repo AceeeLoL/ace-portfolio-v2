@@ -24,6 +24,8 @@ export default function SolarTransfer(){
    const scene=main.querySelector<HTMLElement>('.scene')!
    const sun=scene.querySelector<HTMLButtonElement>('.orbit')!
    const target=main.querySelector<SVGSVGElement>('.network')!
+   const chapter=main.querySelector<HTMLElement>('#work .chapter')!
+   const touch=matchMedia('(pointer: coarse)')
    const about=main.querySelector<HTMLElement>('#about')!
    const slot=about.querySelector<HTMLElement>('.solar-slot')!
    const disc=slot.querySelector<HTMLElement>('.about-sun')!
@@ -55,7 +57,7 @@ export default function SolarTransfer(){
      }
      const delta=actual-position
      const dt=last?Math.min(64,now-last):16
-     const snap=Math.abs(delta)>innerHeight*.55||Math.abs(delta)<.35
+     const snap=touch.matches||Math.abs(delta)>innerHeight*.55||Math.abs(delta)<.35
      position=snap?actual:position+delta*(1-Math.exp(-dt/76))
      last=snap?0:now
      if(!snap)queue()
@@ -69,7 +71,7 @@ export default function SolarTransfer(){
        return
      }
      active=true
-     const style=main.style
+     const style=hero.style
      const h=window.innerHeight
      const rect=slot.getBoundingClientRect()
      const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2
@@ -92,9 +94,9 @@ export default function SolarTransfer(){
        style.setProperty('--copy-fade',String(1-smooth(p,.04,.25)))
        style.setProperty('--disc-fade',String(1-smooth(p,.25,.31)))
        style.setProperty('--sun-transform',`translate3d(${x-sx}px,${y-sy+actual}px,0) scale(${r/radius})`)
-       style.setProperty('--position',`translate(${x-cx}px,${y-cy}px) scale(${r/core})`)
-       style.setProperty('--bio',String(smooth(p,.52,.89)))
-       style.setProperty('--sun-strength',String(handoff))
+       about.style.setProperty('--position',`translate(${x-cx}px,${y-cy}px) scale(${r/core})`)
+       about.style.setProperty('--bio',String(smooth(p,.52,.89)))
+       about.style.setProperty('--sun-strength',String(handoff))
        return
      }
      main.removeAttribute('data-imprint')
@@ -117,12 +119,11 @@ export default function SolarTransfer(){
      const depth=size*mix(1,32/67,tilt)
      const scale=size/67
      main.setAttribute('data-transfer',t<.25?'departing':t<.78?'forming':'landing')
-     style.setProperty('--bio',String(1-smooth(t,.03,.21)))
-     style.setProperty('--ring-strength',String(1-smooth(t,.05,.29)))
-     style.setProperty('--sun-strength',String(1-handoff))
-     style.setProperty('--position',`translate(${x-cx}px,${y-cy}px) scale(${size/core})`)
-     style.setProperty('--ruler-fade',String(smooth(t,.72,.91)))
-     style.setProperty('--title-fade',String(smooth(t,.73,.92)))
+     about.style.setProperty('--bio',String(1-smooth(t,.03,.21)))
+     about.style.setProperty('--ring-strength',String(1-smooth(t,.05,.29)))
+     about.style.setProperty('--sun-strength',String(1-handoff))
+     about.style.setProperty('--position',`translate(${x-cx}px,${y-cy}px) scale(${size/core})`)
+     chapter.style.setProperty('--ruler-fade',String(smooth(t,.72,.91)))
      svg.style.display=handoff?'block':'none'
      if(!handoff)return
      svg.style.opacity=String(handoff)

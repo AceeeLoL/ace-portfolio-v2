@@ -6,6 +6,8 @@ export default function Engraving(){
    const surface=canvas.current!
    const pen=surface.getContext('2d')
    if(!pen)return
+   // Keep the cloud engraving static on touch devices. The ridges still drift.
+   const touch=matchMedia('(pointer: coarse)')
    const motion=matchMedia('(prefers-reduced-motion: reduce)')
    let w=1,h=1,frame=0,last=0,time=0
    let columns=0
@@ -69,7 +71,7 @@ export default function Engraving(){
    let visible=false
    function start(){
      cancelAnimationFrame(frame)
-     if(visible&&!motion.matches&&!document.hidden&&!document.documentElement.matches('[data-paused],[data-scrolling],[data-menu-open]')){
+     if(visible&&!touch.matches&&!motion.matches&&!document.hidden&&!document.documentElement.matches('[data-paused],[data-scrolling],[data-menu-open]')){
        last=performance.now()
        frame=requestAnimationFrame(tick)
      }
@@ -83,6 +85,7 @@ export default function Engraving(){
    visibility.observe(surface)
    const observer=new ResizeObserver(resize)
    observer.observe(surface)
+   touch.addEventListener('change',start)
    motion.addEventListener('change',start)
    document.addEventListener('visibilitychange',start)
    start()
@@ -91,6 +94,7 @@ export default function Engraving(){
      observer.disconnect()
      visibility.disconnect()
      pause.disconnect()
+     touch.removeEventListener('change',start)
      motion.removeEventListener('change',start)
      document.removeEventListener('visibilitychange',start)
    }

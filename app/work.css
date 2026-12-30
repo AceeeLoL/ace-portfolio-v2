@@ -50,7 +50,7 @@
 .probe:is(:hover,:focus-visible,:active):before,.probe:is(:hover,:focus-visible,:active) span{opacity:1;scale:1}
 @media(hover:none){.probe:focus:before,.probe:focus span{opacity:1;scale:1}}
 @media(max-width:760px){.probe span{font-size:9px}}
-.exposure{position:relative;width:min(100%,92svh);aspect-ratio:1.22;margin:auto;view-timeline-name:--exposure}
+.exposure{container-type:inline-size;position:relative;width:min(100%,92svh);aspect-ratio:1.22;margin:auto;view-timeline-name:--exposure}
 .negative,.alignment{position:absolute;inset:12% 8% auto;aspect-ratio:1.5}
 .negative{border:1px solid var(--line)}
 .negative:before{content:'';position:absolute;inset:0;background:currentColor;mask:var(--source) center/100% 100% no-repeat;mask-mode:luminance}
@@ -113,8 +113,8 @@
 .tools{grid-column:2;margin-top:8px;font-size:11px}
 .entry a{align-self:center;display:grid;place-items:center;height:44px;color:inherit;font:600 10px/1 'Courier New',monospace;text-decoration:none;transition:transform .24s}
 .entry a span{font:24px/1 Arial,sans-serif}
-.entry a:hover{transform:translate(3px,-3px);color:var(--sun)}
-.entry[data-selected=true] :is(.serial,.project-name,a){color:var(--sun)}
+.entry a:hover{transform:translate(3px,-3px);color:var(--accent-text)}
+.entry[data-selected=true] :is(.serial,.project-name,a){color:var(--accent-text)}
 .entry[data-selected=true] .project-name{translate:5px}
 .summary{grid-column:1/-1;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s,opacity .24s}
 .summary>div{overflow:hidden}
@@ -135,13 +135,13 @@
  .work-layout{display:flex;flex-direction:column-reverse;justify-content:center;gap:2svh}
  .spread,.directory{width:100%}
  .stage{width:min(92%,40svh)}
- .spread figcaption,.tools,.serial,.chapter{font-size:10px}
+ .spread figcaption,.tools,.serial,.chapter,.entry a{font-size:11px}
  .entry button{padding:1.35svh 0;grid-template-columns:26px 1fr}
  .entry{grid-template-columns:1fr 40px}
- .chapter h2{font-size:min(9vw,5svh)}
- .project-name{font-size:min(7.6vw,4.4svh)}
+ .chapter h2{font-size:max(26px,min(9vw,5svh))}
+ .project-name{font-size:max(20px,min(7.6vw,4.4svh))}
  .tools{margin-top:3px}
- .summary p{margin:0 0 10px 26px;font-size:13px;max-width:40ch}
+ .summary p{margin:0 0 10px 26px;font-size:14px;max-width:40ch}
 }
 @media(prefers-reduced-motion:reduce){#work{--run:32svh}}
 .stage .planet{transform:translate(calc((1 - var(--align,1))*12%),-0%) rotate(calc((1 - var(--align,1))*6deg))}
@@ -150,13 +150,29 @@
 
 .art-layer[aria-hidden=true] *,.art-layer[aria-hidden=true] *:before{animation-play-state:paused!important}
 @media(max-height:690px) and (max-width:760px){
- .stage{width:min(85%,32svh)}
+ .stage{width:min(85%,27svh)}
  .work-layout{gap:1svh}
  .entry button{padding:7px 0}
- .summary p{font-size:12px}
+
 }
 @media(max-height:550px){
  .work-panel{position:relative}
  #work{--run:20svh}
+}
+@media(min-width:460px) and (max-height:550px) and (orientation:landscape){
+ .work-layout{display:grid;grid-template-columns:57% 40%;gap:3%}
+ .chapter h2{font-size:clamp(26px,4vw,36px)}
+ .project-name{font-size:clamp(20px,3.4vw,32px)}
+ .stage{width:min(100%,65svh)}
+ .entry button{grid-template-columns:24px 1fr;padding-block:8px}
+ .summary p{margin-left:24px;font-size:14px}
+}
+@container (max-width:300px){
+ .analysis-key{display:none}
+ .negative span{bottom:calc(100% + 6px)}
+ .balance{bottom:3%}
+}
+@container (max-width:172px){
+ .negative span{display:none}
 }
 

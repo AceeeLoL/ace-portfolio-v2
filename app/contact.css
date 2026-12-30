@@ -9,11 +9,11 @@
 .contact-copy h2{font:italic clamp(68px,7.8vw,160px)/1.04 'Times New Roman',serif;margin-bottom:24px}
 .contact-copy h2 span{color:var(--sun)}
 .contact-links a,.colophon a{color:inherit;text-decoration:none}
-.contact-links a:hover,.colophon a:hover{color:var(--sun)}
+.contact-links a:hover,.colophon a:hover{color:var(--accent-text)}
 .email-row,.social-links{display:flex;align-items:center;gap:0 22px;flex-wrap:wrap}
 .email-row a{font-size:clamp(18px,1.7vw,32px);letter-spacing:-.035em;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:6px;padding:12px 0}
 .email-row button,.social-links a,.colophon a{display:inline-flex;align-items:center;min-height:44px;font:bold 12px/1.25 'Courier New',monospace;text-transform:uppercase;letter-spacing:.04em}
-.email-row button{color:var(--sun)}
+.email-row button{color:var(--accent-text)}
 .email-row button:hover{color:var(--ink)}
 dialog .email-row{border-block:1px solid var(--line);justify-content:space-between;gap:0 10px}
 dialog .contact-links a{border:none;font-size:16px}

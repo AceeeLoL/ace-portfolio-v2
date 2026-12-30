@@ -89,9 +89,9 @@ export default function Home(){
    <Records/>
  </PlateTransition>
  <Contact/>
- <dialog ref={dialog} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+ <dialog aria-labelledby="contact-dialog-title" ref={dialog} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
  <article><button className="close" aria-label="Close" onClick={()=>dialog.current?.close()}>×</button>
- <h2>{panel}</h2>
+ <h2 id="contact-dialog-title">{panel}</h2>
  <ContactLinks/>
  </article></dialog>
  </main>
